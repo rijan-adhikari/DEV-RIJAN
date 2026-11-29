@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://adhikari-rijan.onrender.com/sitemap.xml
+Sitemap: https://adhikari-rijan.vercel.app/sitemap.xml
