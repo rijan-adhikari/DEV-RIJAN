@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>DEV-RIJAN · Admin Control Center</title>
+<link rel="stylesheet" href="/admin/admin.css">
+</head>
+<body><div class="shell">
+<header><a href="/" class="brand">RIJAN<span>.DEV</span> <small>/ ADMIN CONTROL CENTER</small></a><button id="logout" hidden>Sign out</button></header>
+<main>
+<section id="login" class="panel login"><p class="eyebrow">RESTRICTED ACCESS</p><h1>Admin sign in</h1><p>Private portfolio operations console.</p><form id="login-form"><label for="password">Admin password</label><input id="password" type="password" autocomplete="current-password" required><button>Unlock dashboard</button></form><p id="login-error" class="error" role="alert"></p></section>
+<section id="dashboard" hidden>
+<div class="welcome"><div><p class="eyebrow">SYSTEM / OVERVIEW</p><h1>Control Center</h1><p>Manage incoming messages and monitor site performance.</p></div><button id="refresh">Refresh inbox</button></div>
+<nav class="tabs"><button class="active" data-tab="overview">Overview</button><button data-tab="messages">Contact inbox <b id="new-count">0</b></button><button data-tab="analytics">Analytics</button></nav>
+<section id="overview" class="view"><div class="stats"><article class="panel"><span>Total messages loaded</span><strong id="total-count">—</strong></article><article class="panel"><span>Unread messages</span><strong id="unread-count">—</strong></article></div><article class="panel"><h2>Recent contact messages</h2><div id="recent-messages" class="messages"></div></article></section>
+<section id="messages" class="view" hidden><article class="panel"><div class="section-head"><h2>Contact inbox</h2><select id="message-filter"><option value="all">All messages</option><option value="new">New</option><option value="read">Read</option><option value="archived">Archived</option></select></div><div id="message-list" class="messages"></div></article></section>
+<section id="analytics" class="view" hidden><div class="grid">
+<article class="panel"><p class="eyebrow">VERCEL / WEB ANALYTICS</p><h2>Traffic & page views</h2><p>Use Vercel's dashboard for page views and traffic reports. This admin panel does not run a second visitor-tracking system.</p><a class="action-link" href="https://vercel.com/rijanadhikarinp-2440s-projects/adhikari-rijan/analytics" target="_blank" rel="noopener noreferrer">Open Vercel Analytics ↗</a></article>
+<article class="panel"><p class="eyebrow">VERCEL / SPEED INSIGHTS</p><h2>Core Web Vitals</h2><p>Review real-user performance metrics and page experience in Speed Insights.</p><a class="action-link" href="https://vercel.com/rijanadhikarinp-2440s-projects/adhikari-rijan/speed-insights" target="_blank" rel="noopener noreferrer">Open Speed Insights ↗</a></article>
+</div><p class="muted">Privacy: this dashboard does not collect visitor IDs, click labels, GPS, or form contents for analytics.</p></section>
+</section></main>
+<footer>DEV-RIJAN · Private admin · <a href="/">Return to portfolio</a></footer>
+</div><script src="/admin/admin.js"></script></body></html>

@@ -1,0 +1,16 @@
+(()=>{'use strict';
+const $=id=>document.getElementById(id);let messages=[];
+async function api(url,options={}){const r=await fetch(url,{credentials:'same-origin',cache:'no-store',...options,headers:{'Content-Type':'application/json',...(options.headers||{})}});const data=r.status===204?{}:await r.json().catch(()=>({}));if(!r.ok)throw Error(data.error||'Request failed');return data;}
+function showApp(on){$('login').hidden=on;$('dashboard').hidden=!on;$('logout').hidden=!on;}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function date(s){return new Date(s).toLocaleString();}
+function renderMessages(target,list){$(target).innerHTML=list.length?list.map(m=>'<article class="message"><div class="message-head"><div><strong>'+esc(m.name)+'</strong> · <a href="mailto:'+encodeURIComponent(m.email)+'">'+esc(m.email)+'</a><br><small>'+esc(m.subject||'No subject')+' · '+date(m.created_at)+'</small></div><span class="badge">'+esc(m.status)+'</span></div><p>'+esc(m.message)+'</p><div class="message-actions">'+(m.status!=='read'?'<button data-status="read" data-id="'+m.id+'">Mark read</button>':'')+(m.status!=='archived'?'<button data-status="archived" data-id="'+m.id+'">Archive</button>':'')+(m.status!=='new'?'<button data-status="new" data-id="'+m.id+'">Mark new</button>':'')+'</div></article>').join(''):'<p class="muted">No messages yet.</p>';}
+async function refresh(){try{const m=await api('/api/admin/messages');messages=m.messages||[];$('new-count').textContent=messages.filter(x=>x.status==='new').length;$('total-count').textContent=messages.length;$('unread-count').textContent=messages.filter(x=>x.status==='new').length;renderMessages('recent-messages',messages.slice(0,3));const filter=$('message-filter').value;renderMessages('message-list',filter==='all'?messages:messages.filter(x=>x.status===filter));}catch(e){alert(e.message);}}
+$('login-form').addEventListener('submit',async e=>{e.preventDefault();$('login-error').textContent='';try{await api('/api/admin/login',{method:'POST',body:JSON.stringify({password:$('password').value})});$('password').value='';showApp(true);await refresh();}catch(e){$('login-error').textContent=e.message;}});
+$('logout').addEventListener('click',async()=>{try{await api('/api/admin/logout',{method:'POST',body:'{}'});showApp(false);}catch(e){alert(e.message);}});
+$('refresh').addEventListener('click',refresh);
+$('message-filter').addEventListener('change',()=>renderMessages('message-list',$('message-filter').value==='all'?messages:messages.filter(x=>x.status===$('message-filter').value)));
+document.addEventListener('click',async e=>{const b=e.target.closest('button[data-status]');if(!b)return;try{await api('/api/admin/messages',{method:'PATCH',body:JSON.stringify({id:b.dataset.id,status:b.dataset.status})});await refresh();}catch(err){alert(err.message);}});
+document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.view').forEach(x=>x.hidden=x.id!==b.dataset.tab);}));
+api('/api/admin/login').then(s=>{if(s.authenticated){showApp(true);refresh();}}).catch(()=>{});
+})();
