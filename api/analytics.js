@@ -8,14 +8,12 @@ module.exports=async function(req,res){
  res.setHeader('Cache-Control','no-store');
  if(req.method!=='POST'){res.setHeader('Allow','POST');return res.status(405).json({error:'Method not allowed'});}
  const b=req.body&&typeof req.body==='object'?req.body:{};
- if(clean(b.type,20)!=='page_view')return res.status(400).json({error:'Unsupported event'});
- const path=clean(b.path,300).replace(/[<>]/g,'');if(!path.startsWith('/'))return res.status(400).json({error:'Invalid path'});
- const ref=clean(b.referrer,500);let refHost=null;try{const u=ref?new URL(ref):null;refHost=u&&/^https?:$/.test(u.protocol)?u.hostname:null;}catch{}
- const country=clean(req.headers['x-vercel-ip-country'],2)||null;
- const region=clean(req.headers['x-vercel-ip-country-region'],8)||null;
- const city=clean(req.headers['x-vercel-ip-city'],80)||null;
+ const type=clean(b.type,20), eventName=clean(b.eventName,30);
+ if(!['page_view','interaction'].includes(type))return res.status(400).json({error:'Unsupported event'});
+ if(type==='interaction'&&!['link_click','button_click'].includes(eventName))return res.status(400).json({error:'Unsupported interaction'});
+ const path=clean(b.path,300).replace(/[<>]/g,'');if(!path.startsWith('/')||path.startsWith('/admin'))return res.status(400).json({error:'Invalid path'});
  try{
-  await getPool().query('INSERT INTO public.analytics_events (session_id,event_type,page_path,event_name,referrer_host,country_code,region_code,city,device_type,browser) VALUES (NULL,$1,$2,NULL,$3,$4,$5,$6,$7,$8)', ['page_view',path,refHost,country,region,city,classify(ua(req)),browser(ua(req))]);
+  await getPool().query('INSERT INTO public.analytics_events (session_id,event_type,page_path,event_name,referrer_host,country_code,region_code,city,device_type,browser) VALUES (NULL,$1,$2,$3,NULL,NULL,NULL,NULL,$4,$5)', [type,path,type==='interaction'?eventName:null,classify(ua(req)),browser(ua(req))]);
   return res.status(202).json({accepted:true});
  }catch(e){console.error('Anonymous analytics failed:',e.message);return res.status(503).json({error:'Analytics unavailable'});}
 };
