@@ -61,6 +61,25 @@
   ]
 }
 </script>
+<script>
+(function () {
+  try {
+    var origin = window.location.origin;
+    var page = window.location.pathname === "/index.html" ? "/" : window.location.pathname;
+    var canonical = origin + page;
+    var set = function (selector, attr, value) {
+      var node = document.querySelector(selector);
+      if (node) node.setAttribute(attr, value);
+    };
+    set('link[rel="canonical"]', "href", canonical);
+    set('meta[property="og:url"]', "content", canonical);
+    set('meta[property="og:image"]', "content", origin + "/public/images/gallery/og-cover.jpg");
+    set('meta[name="twitter:image"]', "content", origin + "/public/images/gallery/og-cover.jpg");
+    var schema = document.querySelector('script[type="application/ld+json"]');
+    if (schema) schema.textContent = schema.textContent.replaceAll("https://adhikari-rijan.vercel.app", origin);
+  } catch (_) {}
+})();
+</script>
 
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
