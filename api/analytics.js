@@ -1,6 +1,5 @@
 'use strict';
 const {getPool}=require('../lib/db');
-const crypto=require('node:crypto');
 const clean=(v,n=180)=>typeof v==='string'?v.trim().slice(0,n):'';
 const ua=req=>String(req.headers['user-agent']||'').slice(0,500);
 function classify(s){if(/tablet|ipad/i.test(s))return 'tablet';if(/mobile|android|iphone/i.test(s))return 'mobile';return 'desktop';}
@@ -15,7 +14,7 @@ module.exports=async function(req,res){
  const type=clean(b.type,20);if(!['page_view','interaction'].includes(type))return res.status(400).json({error:'Invalid event'});
  const path=clean(b.path,300).replace(/[<>]/g,'');if(!path.startsWith('/'))return res.status(400).json({error:'Invalid path'});
  const name=type==='interaction'?clean(b.name,80):null;
- const ref=clean(req.headers.referer,500);let refHost=null;try{refHost=ref?new URL(ref).hostname:null;}catch{}
+ const ref=clean(b.referrer,500);let refHost=null;try{refHost=ref?new URL(ref).hostname:null;}catch{}
  const country=clean(req.headers['x-vercel-ip-country'],2)||null;
  const region=clean(req.headers['x-vercel-ip-country-region'],8)||null;
  const city=clean(req.headers['x-vercel-ip-city'],80)||null;
