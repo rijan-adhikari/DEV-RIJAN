@@ -2,8 +2,8 @@
 const {getPool}=require('../lib/db');
 const clean=(v,n=180)=>typeof v==='string'?v.trim().slice(0,n):'';
 const ua=req=>String(req.headers['user-agent']||'').slice(0,500);
-function classify(s){if(/tablet|ipad/i.test(s))return 'tablet';if(/mobile|android|iphone/i.test(s))return 'mobile';return 'desktop';}
-function browser(s){if(/Edg\\//.test(s))return 'Edge';if(/Firefox\\//.test(s))return 'Firefox';if(/Chrome\\//.test(s)&&!/Edg\\//.test(s))return 'Chrome';if(/Safari\\//.test(s)&&!/Chrome\\//.test(s))return 'Safari';return 'Other';}
+function classify(s){if(s.toLowerCase().includes('tablet')||s.toLowerCase().includes('ipad'))return 'tablet';if(/mobile|android|iphone/i.test(s))return 'mobile';return 'desktop';}
+function browser(s){if(s.includes('Edg/'))return 'Edge';if(s.includes('Firefox/'))return 'Firefox';if(s.includes('Chrome/'))return 'Chrome';if(s.includes('Safari/')&&!s.includes('Chrome/'))return 'Safari';return 'Other';}
 module.exports=async function(req,res){
  res.setHeader('Cache-Control','no-store');
  if(req.method!=='POST'){res.setHeader('Allow','POST');return res.status(405).json({error:'Method not allowed'});}
