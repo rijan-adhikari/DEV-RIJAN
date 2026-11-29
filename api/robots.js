@@ -1,6 +1,6 @@
 'use strict';
 
-const ALLOWED_HOSTS = new Set(["adhikari-rijan.vercel.app","rijanadhikari.com.np","rijan-adhikari.dev"]);
+const ALLOWED_HOSTS = new Set(["adhikari-rijan.vercel.app","rijanadhikari.com.np","rijan-adhikari.dev","rijan-adhikari.vercel.app","dev-rijan.vercel.app","rijan-dev.vercel.app"]);
 module.exports = function handler(req, res) {
   const raw = String(req.headers.host || '').toLowerCase().split(':')[0];
   const host = ALLOWED_HOSTS.has(raw) ? raw : 'adhikari-rijan.vercel.app';
