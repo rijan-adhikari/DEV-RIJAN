@@ -7,7 +7,7 @@ body{min-height:100vh}
 .brand-suffix{color:var(--accent);font-size:11px}
 .admin-nav__links{gap:8px}
 .admin-nav__links button{border:1px solid transparent;background:transparent;color:var(--muted);padding:9px 13px;border-radius:5px;font:11px "JetBrains Mono",monospace}
-.admin-nav__links button:hover,.admin-nav__links button.is-active{color:var(--text);border-color:var(--border);background:var(--surface)}
+.admin-nav__links button:hover,.admin-nav__links button.is-active,.admin-nav__links button.active{color:var(--text);border-color:var(--border);background:var(--surface)}
 .admin-nav__links b{display:inline-grid;place-items:center;min-width:18px;height:18px;margin-left:5px;padding:0 5px;border-radius:3px;background:var(--surface-strong);color:var(--accent);font-size:9px}
 .secure-indicator{display:flex;align-items:center;gap:8px;color:var(--muted);font:9px "JetBrains Mono",monospace;letter-spacing:.1em;white-space:nowrap}
 .secure-indicator i{width:7px;height:7px;border-radius:50%;background:#6ee7a8;box-shadow:0 0 12px #6ee7a8}
