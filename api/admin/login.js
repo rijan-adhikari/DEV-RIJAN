@@ -10,6 +10,7 @@ module.exports=async function(req,res){
  const list=(attempts.get(ip)||[]).filter(t=>now-t<15*60*1000);
  if(list.length>=8)return res.status(429).json({error:'Too many attempts. Try again in 15 minutes.'});
  const body=req.body&&typeof req.body==='object'?req.body:{};
+ if(!process.env.ADMIN_PASSWORD||!process.env.ADMIN_SESSION_SECRET||process.env.ADMIN_SESSION_SECRET.length<32)return res.status(503).json({error:'Admin login is not configured. Set ADMIN_PASSWORD and a 32+ character ADMIN_SESSION_SECRET in Vercel.'});
  if(login(req,res,body.password))return res.status(200).json({authenticated:true});
  list.push(now);attempts.set(ip,list);
  if(!process.env.ADMIN_PASSWORD||!process.env.ADMIN_SESSION_SECRET)return res.status(503).json({error:'Admin login is not configured yet. Add ADMIN_PASSWORD and ADMIN_SESSION_SECRET in Vercel.'});
