@@ -3,22 +3,43 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>DEV-RIJAN · Admin Control Center</title>
+<meta name="theme-color" content="#080a12">
+<title>DEV-RIJAN · Command Center</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/admin/admin.css">
 </head>
-<body><div class="shell">
-<header><a href="/" class="brand">RIJAN<span>.DEV</span> <small>/ ADMIN CONTROL CENTER</small></a><button id="logout" hidden>Sign out</button></header>
+<body>
+<div class="ambient ambient-a"></div><div class="ambient ambient-b"></div>
+<div class="shell">
+<header class="topbar"><a href="/" class="brand"><span class="brand-mark">R</span><span>DEV<span class="accent">-RIJAN</span><small>COMMAND CENTER <i>///</i> PRIVATE ACCESS</small></span></a><div class="top-meta"><span class="live-dot"></span><span>SECURE SESSION</span><button id="logout" class="ghost" hidden>Sign out ↗</button></div></header>
 <main>
-<section id="login" class="panel login"><p class="eyebrow">RESTRICTED ACCESS</p><h1>Admin sign in</h1><p>Private portfolio operations console.</p><form id="login-form"><label for="password">Admin password</label><input id="password" type="password" autocomplete="current-password" required><button>Unlock dashboard</button></form><p id="login-error" class="error" role="alert"></p></section>
+<section id="login" class="login-wrap">
+<div class="login-art"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="core">RA<span>_</span></div><p class="mono">SYSTEM ACCESS / 01</p></div>
+<div class="panel login-panel"><p class="eyebrow">AUTHENTICATION REQUIRED</p><h1>Welcome<br><span class="accent">back, operator.</span></h1><p class="muted">Your workspace is secured. Authenticate to continue.</p>
+<form id="login-form"><label for="password">ACCESS KEY</label><input id="password" type="password" autocomplete="current-password" placeholder="Enter admin password" required><button class="primary wide">Initialize session <span>→</span></button></form><p id="login-error" class="error" role="alert"></p><div class="login-foot mono">ENCRYPTED SESSION <span>·</span> PRIVATE CONSOLE</div></div>
+</section>
 <section id="dashboard" hidden>
-<div class="welcome"><div><p class="eyebrow">SYSTEM / OVERVIEW</p><h1>Control Center</h1><p>Manage incoming messages and monitor site performance.</p></div><button id="refresh">Refresh inbox</button></div>
-<nav class="tabs"><button class="active" data-tab="overview">Overview</button><button data-tab="messages">Contact inbox <b id="new-count">0</b></button><button data-tab="analytics">Analytics</button></nav>
-<section id="overview" class="view"><div class="stats"><article class="panel"><span>Total messages loaded</span><strong id="total-count">—</strong></article><article class="panel"><span>Unread messages</span><strong id="unread-count">—</strong></article></div><article class="panel"><h2>Recent contact messages</h2><div id="recent-messages" class="messages"></div></article></section>
-<section id="messages" class="view" hidden><article class="panel"><div class="section-head"><h2>Contact inbox</h2><select id="message-filter"><option value="all">All messages</option><option value="new">New</option><option value="read">Read</option><option value="archived">Archived</option></select></div><div id="message-list" class="messages"></div></article></section>
-<section id="analytics" class="view" hidden><div class="grid">
-<article class="panel"><p class="eyebrow">VERCEL / WEB ANALYTICS</p><h2>Traffic & page views</h2><p>Use Vercel's dashboard for page views and traffic reports. This admin panel does not run a second visitor-tracking system.</p><a class="action-link" href="https://vercel.com/rijanadhikarinp-2440s-projects/adhikari-rijan/analytics" target="_blank" rel="noopener noreferrer">Open Vercel Analytics ↗</a></article>
-<article class="panel"><p class="eyebrow">VERCEL / SPEED INSIGHTS</p><h2>Core Web Vitals</h2><p>Review real-user performance metrics and page experience in Speed Insights.</p><a class="action-link" href="https://vercel.com/rijanadhikarinp-2440s-projects/adhikari-rijan/speed-insights" target="_blank" rel="noopener noreferrer">Open Speed Insights ↗</a></article>
-</div><p class="muted">Privacy: this dashboard does not collect visitor IDs, click labels, GPS, or form contents for analytics.</p></section>
-</section></main>
-<footer>DEV-RIJAN · Private admin · <a href="/">Return to portfolio</a></footer>
+<div class="page-heading"><div><p class="eyebrow">OVERVIEW / DASHBOARD</p><h1>Command <span class="accent">Center.</span></h1><p class="muted">Your portfolio operations, incoming conversations and site pulse.</p></div><button id="refresh" class="secondary">↻ <span>Refresh data</span></button></div>
+<nav class="tabs" aria-label="Dashboard sections"><button class="active" data-tab="overview"><span>01</span> Overview</button><button data-tab="messages"><span>02</span> Inbox <b id="new-count">0</b></button><button data-tab="analytics"><span>03</span> Performance</button></nav>
+<section id="overview" class="view">
+<div class="stats">
+<article class="stat-card"><div class="stat-label">TOTAL MESSAGES <span>01 / INBOX</span></div><strong id="total-count">—</strong><small>Loaded from contact form</small><div class="stat-line"></div></article>
+<article class="stat-card hot"><div class="stat-label">NEEDS ATTENTION <span>02 / NEW</span></div><strong id="unread-count">—</strong><small>New conversations</small><div class="stat-line"></div></article>
+<article class="stat-card"><div class="stat-label">READ <span>03 / PROCESSED</span></div><strong id="read-count">—</strong><small>Messages reviewed</small><div class="stat-line"></div></article>
+<article class="stat-card"><div class="stat-label">ARCHIVED <span>04 / STORED</span></div><strong id="archived-count">—</strong><small>Filed conversations</small><div class="stat-line"></div></article>
+</div>
+<div class="content-grid"><article class="panel"><div class="section-head"><div><p class="eyebrow">LATEST ACTIVITY</p><h2>Recent messages</h2></div><button class="text-button" data-goto="messages">Open inbox →</button></div><div id="recent-messages" class="messages"></div></article>
+<aside class="panel system-card"><p class="eyebrow">SYSTEM MODULES</p><h2>Workspace</h2><div class="module-row"><span class="module-icon">✉</span><span><b>Contact inbox</b><small>Read, organize and reply</small></span><span class="module-state">ACTIVE</span></div><div class="module-row"><span class="module-icon">◈</span><span><b>Web analytics</b><small>Vercel traffic reports</small></span><span class="module-state">LINKED</span></div><div class="module-row"><span class="module-icon">⌁</span><span><b>Performance</b><small>Core Web Vitals</small></span><span class="module-state">LINKED</span></div><p class="privacy-note">Privacy-first: no visitor fingerprinting, GPS collection or duplicate tracking.</p></aside></div>
+</section>
+<section id="messages" class="view" hidden><article class="panel inbox-panel"><div class="section-head inbox-heading"><div><p class="eyebrow">COMMUNICATIONS / INBOUND</p><h2>Message inbox</h2><p class="muted">Read the message, update its status, or reply from your email app.</p></div><span class="inbox-count mono" id="inbox-total">0 RECORDS</span></div>
+<div class="toolbar"><label class="searchbox"><span>⌕</span><input id="message-search" type="search" placeholder="Search name, email or message…" aria-label="Search messages"></label><select id="message-filter" aria-label="Filter messages"><option value="all">All messages</option><option value="new">New</option><option value="read">Read</option><option value="archived">Archived</option></select></div>
+<div id="message-list" class="messages"></div></article></section>
+<section id="analytics" class="view" hidden><div class="analytics-grid">
+<article class="panel analytics-card"><div class="analytics-icon">◈</div><p class="eyebrow">VERCEL / WEB ANALYTICS</p><h2>Traffic intelligence</h2><p class="muted">Review page views, top pages and traffic sources in Vercel. This console does not run a second visitor-tracking system.</p><a class="action-link" href="https://vercel.com/rijanadhikarinp-2440s-projects/adhikari-rijan/analytics" target="_blank" rel="noopener noreferrer">Open Analytics <span>↗</span></a></article>
+<article class="panel analytics-card"><div class="analytics-icon">⌁</div><p class="eyebrow">VERCEL / SPEED INSIGHTS</p><h2>Experience & speed</h2><p class="muted">Inspect real-user performance and Core Web Vitals to identify slow pages and layout shifts.</p><a class="action-link" href="https://vercel.com/rijanadhikarinp-2440s-projects/adhikari-rijan/speed-insights" target="_blank" rel="noopener noreferrer">Open Speed Insights <span>↗</span></a></article>
+</div><p class="privacy-note">Analytics policy: aggregate page-performance data only. No GPS, visitor identity, fingerprinting, form contents or keystrokes.</p></section>
+</section>
+</main>
+<footer><span>DEV-RIJAN <i>///</i> COMMAND CENTER</span><a href="/">Return to portfolio ↗</a><span class="mono">BUILD / PRIVATE</span></footer>
 </div><script src="/admin/admin.js"></script></body></html>
