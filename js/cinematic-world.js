@@ -54,10 +54,10 @@
     milkyWay: '2k_stars_milky_way.jpg'
   };
   const textureCache = new Map();
-  function loadMap(name) {
+  function loadMap(name, srgb = true) {
     if (!textureCache.has(name)) {
       const texture = textureLoader.load(textureBase + textureFiles[name]);
-      texture.colorSpace = THREE.SRGBColorSpace;
+      if (srgb) texture.colorSpace = THREE.SRGBColorSpace;
       texture.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
       textureCache.set(name, texture);
     }
@@ -92,7 +92,7 @@
     return group;
   };
 
-  // Hero: a large physical-looking red world, framed to the right of the existing copy.
+  // Hero: a textured Martian world, framed to the right of the existing copy.
   const heroPlanet = addPlanet(3.45, .05, -5.5, 2.55, 0xffffff, false, 'mars');
   const heroMoon = new THREE.Mesh(new THREE.SphereGeometry(.36, 32, 24), material(0xffffff, .98, .0, 'moon'));
   heroMoon.position.set(6.05, 1.55, -4.6); world.add(heroMoon);
@@ -176,14 +176,22 @@
     if(spec.name==='Earth'){
       const clouds=new THREE.Mesh(
         new THREE.SphereGeometry(spec.radius*1.012,48,32),
-        new THREE.MeshStandardMaterial({map:loadMap('earthClouds'),transparent:true,opacity:.22,roughness:1,depthWrite:false})
+        new THREE.MeshStandardMaterial({color:0xffffff,alphaMap:loadMap('earthClouds',false),transparent:true,opacity:.34,roughness:1,depthWrite:false})
       );
       planet.add(clouds);
       solarBodies.push({orbit,planet,clouds,speed:spec.speed});
     } else if(spec.name==='Saturn'){
-      const rings=new THREE.Mesh(
-        new THREE.RingGeometry(spec.radius*1.2,spec.radius*2.15,128),
-        new THREE.MeshBasicMaterial({color:0xd5c6a9,map:loadMap('saturnRings'),alphaMap:loadMap('saturnRings'),transparent:true,opacity:.82,side:THREE.DoubleSide,depthWrite:false})
+      const innerRadius=spec.radius*1.2, outerRadius=spec.radius*2.15;
+      const ringGeometry=new THREE.RingGeometry(innerRadius,outerRadius,192);
+      const ringUv=ringGeometry.attributes.uv;
+      const ringPositions=ringGeometry.attributes.position;
+      for(let vertex=0;vertex<ringPositions.count;vertex++){
+        const radius=Math.hypot(ringPositions.getX(vertex),ringPositions.getY(vertex));
+        ringUv.setXY(vertex,(radius-innerRadius)/(outerRadius-innerRadius),.5);
+      }
+      ringUv.needsUpdate=true;
+      const rings=new THREE.Mesh(ringGeometry,
+        new THREE.MeshStandardMaterial({color:0xd5c6a9,alphaMap:loadMap('saturnRings',false),transparent:true,opacity:.78,roughness:1,side:THREE.DoubleSide,depthWrite:false})
       );
       rings.rotation.x=Math.PI/2.25;
       planet.add(rings);
