@@ -62,3 +62,61 @@ body:after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;back
  .glass-nav .nav-talk{display:none!important}
 }
 @media(max-width:420px){.nav.glass-nav{top:8px!important}.glass-nav .nav__brand{font-size:11px!important}.glass-nav .nav__brand small{font-size:5px!important}}
+
+
+/* Full-page cyber imagery: every section gets its own photographic environment. */
+main.main > .section:not(.hero){
+  position:relative;
+  isolation:isolate;
+  background:transparent!important;
+}
+main.main > .section:not(.hero)::before{
+  content:"";
+  position:absolute;
+  z-index:-1;
+  inset:0;
+  pointer-events:none;
+  background-position:center;
+  background-size:cover;
+  background-repeat:no-repeat;
+  opacity:.3;
+  filter:saturate(.78) contrast(1.08);
+}
+main.main > .section:not(.hero)::after{
+  content:"";
+  position:absolute;
+  z-index:-1;
+  inset:0;
+  pointer-events:none;
+  background:linear-gradient(90deg,rgba(3,6,11,.91),rgba(3,6,11,.76) 48%,rgba(3,6,11,.88)),
+             linear-gradient(180deg,rgba(3,6,11,.28),rgba(3,6,11,.62));
+}
+#gallery::before,#about::before{
+  background-image:url("https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=2200&q=86");
+}
+#skills::before,#cyber-lab::before{
+  background-image:url("https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=2200&q=86");
+}
+#projects::before,#github::before{
+  background-image:url("https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=2200&q=86");
+}
+#education::before,#certifications::before{
+  background-image:url("https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=2200&q=86");
+}
+#journey::before,#interests::before,#contact::before{
+  background-image:url("https://images.unsplash.com/photo-1563013544-824ae1b704d3?auto=format&fit=crop&w=2200&q=86");
+}
+/* Keep the glass panels legible while allowing the photographs to read behind them. */
+main.main > .section:not(.hero) .wrap{position:relative;z-index:1}
+.nav.glass-nav .nav__right .nav-talk{
+  min-height:28px!important;
+  padding:5px 9px!important;
+  gap:5px!important;
+  font-size:9px!important;
+  line-height:1!important;
+  border-radius:999px!important;
+}
+.nav.glass-nav .nav__right .nav-talk span{font-size:12px!important}
+@media(max-width:850px){
+  main.main > .section:not(.hero)::before{opacity:.22}
+}
