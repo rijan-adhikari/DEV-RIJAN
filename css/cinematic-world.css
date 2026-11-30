@@ -8,3 +8,4 @@ body.cinematic-about-active .cinematic-world__readout{opacity:1;transform:transl
 #hero,#about,#skills,#cyber-lab,#projects,#github,#education,#certifications,#journey,#contact{position:relative}
 @media(max-width:767px){#cinematic-world{opacity:.46}.cinematic-world__readout{left:14px;bottom:16px;font-size:9px}}
 @media(prefers-reduced-motion:reduce){#cinematic-world{opacity:.28}.cinematic-world__readout{transition:none}}
+main.main,footer.footer{position:relative;z-index:1}
