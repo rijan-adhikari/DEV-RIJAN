@@ -1,11 +1,30 @@
-/* Cinematic scroll world — black, blood-red and white only. */
-#cinematic-world{position:fixed;inset:0;z-index:0;width:100%;height:100%;pointer-events:none;opacity:.78;mix-blend-mode:screen;contain:strict}
-#cinematic-world canvas{display:block;width:100%;height:100%}
-.cinematic-world__readout{position:fixed;z-index:1;left:clamp(18px,4vw,64px);bottom:clamp(22px,5vh,54px);max-width:250px;padding:12px 15px;border-left:1px solid rgba(176,0,32,.8);background:linear-gradient(90deg,rgba(5,6,8,.82),rgba(5,6,8,0));color:rgba(244,244,245,.72);font:10px/1.8 'JetBrains Mono',monospace;letter-spacing:.12em;text-transform:uppercase;opacity:0;transform:translate3d(-12px,0,0);transition:opacity .6s ease,transform .6s ease;pointer-events:none}
-.cinematic-world__readout strong{display:block;color:#f4f4f5;font-size:11px;font-weight:500}
-.cinematic-world__readout span{color:#b00020}
-body.cinematic-about-active .cinematic-world__readout{opacity:1;transform:translate3d(0,0,0)}
-#hero,#about,#skills,#cyber-lab,#projects,#github,#education,#certifications,#journey,#contact{position:relative}
-@media(max-width:767px){#cinematic-world{opacity:.46}.cinematic-world__readout{left:14px;bottom:16px;font-size:9px}}
-@media(prefers-reduced-motion:reduce){#cinematic-world{opacity:.28}.cinematic-world__readout{transition:none}}
-main.main,footer.footer{position:relative;z-index:1}
+/* Full-page cinematic 3D world: one camera, one continuous scroll journey. */
+#cinematic-world {
+  position: fixed; inset: 0; z-index: 0; display: block;
+  width: 100%; height: 100%; pointer-events: none;
+  opacity: .96; mix-blend-mode: screen; contain: strict;
+}
+.cinematic-world__readout {
+  position: fixed; z-index: 2; left: clamp(18px, 4vw, 64px); bottom: clamp(22px, 5vh, 54px);
+  display: grid; gap: 3px; min-width: 220px; padding: 12px 16px;
+  border-left: 2px solid #b00020;
+  background: linear-gradient(90deg, rgba(5,6,8,.88), rgba(5,6,8,.12));
+  color: rgba(244,244,245,.68); font: 9px/1.7 'JetBrains Mono', monospace;
+  letter-spacing: .12em; text-transform: uppercase;
+  opacity: 0; transform: translate3d(-14px,0,0);
+  transition: opacity .45s ease, transform .45s ease; pointer-events: none;
+}
+.cinematic-world__readout span { color: #b00020; }
+.cinematic-world__readout strong { color: #f4f4f5; font-size: 11px; font-weight: 500; }
+.cinematic-world__readout small { color: rgba(244,244,245,.42); font-size: 8px; }
+.cinematic-world__readout.is-visible { opacity: 1; transform: translate3d(0,0,0); }
+main.main, footer.footer { position: relative; z-index: 1; }
+#hero, #about, #skills, #cyber-lab, #projects, #github, #education, #certifications, #journey, #contact { position: relative; }
+@media (max-width: 767px) {
+  #cinematic-world { opacity: .72; }
+  .cinematic-world__readout { left: 12px; bottom: 12px; min-width: 190px; padding: 9px 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #cinematic-world { opacity: .52; }
+  .cinematic-world__readout { transition: none; }
+}
