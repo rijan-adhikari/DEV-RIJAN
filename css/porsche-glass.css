@@ -284,3 +284,102 @@ body { background-color: #030405; }
   .hero-car-hud { display:none; }
   .hero-car-copy { right:16px; bottom:24px; }
 }
+
+
+/* === DEV RIJAN / minimal Porsche liquid-glass system === */
+:root { --glass-bg:rgba(8,10,14,.38); --glass-border:rgba(255,255,255,.14); --glass-blur:24px; }
+html { scroll-behavior:smooth; scroll-padding-top:100px; }
+body { background:#030406; color:#f5f5f6; }
+.cinematic-world__readout, .hud-rail, .hero__visual, .hero-car-hud { display:none !important; }
+.nav.glass-nav {
+  position:fixed; z-index:1000; top:16px; left:50%; transform:translateX(-50%);
+  width:min( calc(100% - 48px), 1480px); min-height:68px; padding:10px 18px 10px 22px;
+  display:flex; align-items:center; justify-content:space-between; gap:22px;
+  border:1px solid rgba(255,255,255,.14); border-radius:24px;
+  background:rgba(7,9,13,.48); backdrop-filter:blur(28px) saturate(155%);
+  -webkit-backdrop-filter:blur(28px) saturate(155%);
+  box-shadow:0 14px 55px rgba(0,0,0,.26), inset 0 1px rgba(255,255,255,.08);
+}
+.glass-nav .nav__brand { display:flex; flex-direction:column; gap:2px; white-space:nowrap; font-size:16px; font-weight:650; }
+.glass-nav .nav__brand small { color:rgba(255,255,255,.48); font:8px 'JetBrains Mono',monospace; letter-spacing:.13em; }
+.glass-nav .nav__links { display:flex; align-items:center; justify-content:center; gap:clamp(12px,2.3vw,34px); }
+.glass-nav .nav__links a { padding:10px 12px; border-radius:30px; color:rgba(255,255,255,.72); font-size:12px; transition:background .25s,color .25s,box-shadow .25s; }
+.glass-nav .nav__links a:hover, .glass-nav .nav__links a.active, .glass-nav .nav__links .nav__home-link { color:#fff; background:rgba(176,0,32,.17); box-shadow:inset 0 0 0 1px rgba(255,70,92,.18); }
+.glass-nav .nav__right { display:flex; align-items:center; gap:12px; }
+.glass-nav .theme-toggle { width:38px;height:38px;border:1px solid rgba(255,255,255,.16);border-radius:50%;background:rgba(255,255,255,.06);color:#fff; }
+.glass-nav .nav-talk { display:flex;align-items:center;gap:14px;padding:11px 17px;border:1px solid rgba(215,25,54,.5);border-radius:28px;background:rgba(110,0,20,.2);color:#fff;font-size:11px;white-space:nowrap; }
+.glass-nav .nav-talk span { color:#ff405b;font-size:17px; }
+.glass-nav .nav__toggle { display:none; }
+.hero { min-height:100svh; padding-top:170px; padding-bottom:110px; }
+.hero__inner { min-height:570px; display:flex; align-items:center; }
+.hero__inner > div:first-child { max-width:52%; position:relative; }
+.hero__identity { display:block; }
+.hero__title { max-width:660px; font-size:clamp(3.4rem,7.4vw,7.3rem)!important; line-height:.94; }
+.hero__avatar-frame { display:block!important; position:absolute; z-index:4; width:clamp(240px,26vw,410px); height:clamp(330px,43vw,560px); right:clamp(-540px,-34vw,-220px); top:50%; transform:translateY(-48%); border:1px solid rgba(255,255,255,.22); border-radius:46% 46% 18px 18px; overflow:hidden; background:linear-gradient(150deg,rgba(255,255,255,.12),rgba(5,6,9,.28)); box-shadow:0 24px 90px rgba(0,0,0,.4),0 0 65px rgba(176,0,32,.13); }
+.hero__avatar { width:100%;height:100%;object-fit:cover;object-position:center 25%; }
+.hero__role { font-size:clamp(14px,1.4vw,19px); }
+.hero__cta { display:flex;flex-wrap:wrap;gap:10px; }
+.hero-car-copy { right:clamp(24px,5vw,84px);bottom:clamp(34px,6vh,72px); }
+.hero-car-copy strong { font-size:clamp(28px,4vw,58px); }
+.hero-car-stage__image { filter:contrast(1.1) saturate(.82) brightness(.68) drop-shadow(0 35px 70px rgba(0,0,0,.65)); }
+.section { position:relative; }
+.section:not(.hero) { isolation:isolate; }
+.panel, .project-card, .skill-group, .tool-card, .education-item, .cert-item, .timeline__item, .contact__intro, .portfolio-contact, .lab, .github-panel, .about-profile__details {
+  background:linear-gradient(145deg,rgba(25,28,34,.48),rgba(5,7,10,.34))!important;
+  border:1px solid rgba(255,255,255,.13)!important; border-radius:18px!important;
+  backdrop-filter:blur(24px) saturate(140%); -webkit-backdrop-filter:blur(24px) saturate(140%);
+  box-shadow:0 18px 65px rgba(0,0,0,.2),inset 0 1px rgba(255,255,255,.07);
+}
+.porsche-gallery { padding-top:100px;padding-bottom:110px; }
+.porsche-gallery .section__head { max-width:720px; }
+.porsche-gallery__grid { display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;perspective:1400px; }
+.porsche-shot { position:relative;min-height:250px;aspect-ratio:1.25;overflow:hidden;border:1px solid rgba(255,255,255,.15);border-radius:17px;background:#090b0f;transform-style:preserve-3d;transition:transform .45s cubic-bezier(.2,.7,.2,1),border-color .3s,box-shadow .3s;box-shadow:0 18px 48px rgba(0,0,0,.25); }
+.porsche-shot--wide { grid-column:span 2; }
+.porsche-shot img { width:100%;height:100%;position:absolute;inset:0;object-fit:cover;filter:brightness(.76) saturate(.82);transition:transform .8s,filter .5s; }
+.porsche-shot::before { content:"";position:absolute;z-index:1;inset:0;background:linear-gradient(180deg,transparent 38%,rgba(0,0,0,.82)); }
+.porsche-shot::after { content:"";position:absolute;z-index:1;inset:12px;border:1px solid rgba(255,255,255,.1);border-radius:11px;pointer-events:none;opacity:.65; }
+.porsche-shot figcaption { position:absolute;z-index:2;left:22px;right:22px;bottom:20px;display:grid;gap:6px;transform:translateZ(25px); }
+.porsche-shot figcaption span { color:#ff526b;font:9px 'JetBrains Mono',monospace;letter-spacing:.15em; }
+.porsche-shot figcaption strong { color:#fff;font:500 clamp(15px,1.5vw,21px) 'Space Grotesk',sans-serif; }
+.porsche-shot:hover { transform:rotateX(2deg) rotateY(-2deg) translateY(-5px);border-color:rgba(255,70,95,.42);box-shadow:0 28px 70px rgba(0,0,0,.4),0 0 32px rgba(176,0,32,.12); }
+.porsche-shot:hover img { transform:scale(1.055);filter:brightness(.95) saturate(1); }
+.about-profile__portrait { border-radius:18px; }
+.about-profile__portrait img { object-position:center 25%; }
+.footer { background:rgba(4,5,8,.42);backdrop-filter:blur(22px); }
+@media(max-width:900px) {
+ .nav.glass-nav { width:calc(100% - 28px);top:10px;min-height:60px;padding:8px 12px 8px 16px; }
+ .glass-nav .nav__links { gap:4px; }
+ .glass-nav .nav__links a { padding:9px 8px;font-size:11px; }
+ .glass-nav .nav-talk { padding:10px 12px; }
+ .hero__inner > div:first-child { max-width:55%; }
+ .hero__avatar-frame { right:-70%;width:clamp(220px,30vw,310px);height:390px; }
+}
+@media(max-width:680px) {
+ .nav.glass-nav { border-radius:19px; }
+ .glass-nav .nav__brand { font-size:14px; }
+ .glass-nav .nav__brand small { font-size:7px; }
+ .glass-nav .nav__links { display:none;position:absolute;top:calc(100% + 9px);left:0;right:0;padding:12px;flex-wrap:wrap;justify-content:center;border:1px solid rgba(255,255,255,.14);border-radius:18px;background:rgba(5,7,11,.86);backdrop-filter:blur(26px); }
+ .glass-nav.menu-open .nav__links { display:flex; }
+ .glass-nav .nav__right { margin-left:auto;gap:7px; }
+ .glass-nav .nav-talk { padding:9px 11px;font-size:10px; }
+ .glass-nav .theme-toggle { width:34px;height:34px; }
+ .glass-nav .nav__toggle { display:grid;place-items:center;width:36px;height:36px;border:1px solid rgba(255,255,255,.15);border-radius:50%;background:rgba(255,255,255,.05);color:#fff; }
+ .hero { min-height:900px;padding-top:135px; }
+ .hero__inner { min-height:700px;align-items:flex-start; }
+ .hero__inner > div:first-child { max-width:100%;width:100%; }
+ .hero__title { font-size:clamp(3rem,14vw,5rem)!important;max-width:90%; }
+ .hero__avatar-frame { top:auto;right:4vw;bottom:-410px;transform:none;width:min(58vw,280px);height:350px; }
+ .hero__role,.hero__statement,.hero__cta { max-width:85%; }
+ .hero-car-stage__image { width:170vw;height:48%;right:-42vw;top:39%; }
+ .hero-car-copy { bottom:22px;right:18px;font-size:7px; }
+ .hero-car-copy strong { font-size:24px; }
+ .porsche-gallery { padding-top:65px;padding-bottom:70px; }
+ .porsche-gallery__grid { grid-template-columns:repeat(2,minmax(0,1fr));gap:10px; }
+ .porsche-shot,.porsche-shot--wide { grid-column:span 1;min-height:175px;aspect-ratio:1/1.08;border-radius:13px; }
+ .porsche-shot figcaption { left:12px;right:10px;bottom:12px; }
+ .porsche-shot figcaption strong { font-size:13px; }
+ .porsche-shot figcaption span { font-size:8px; }
+ .about-profile__portrait { min-height:390px; }
+}
+@media(max-width:380px) { .glass-nav .nav-talk { display:none; }.hero__avatar-frame { bottom:-390px; } }
+@media(prefers-reduced-motion:reduce) { .porsche-shot,.porsche-shot img { transition:none; } .porsche-shot:hover { transform:none; } }
