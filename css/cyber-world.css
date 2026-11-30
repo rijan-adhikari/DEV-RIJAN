@@ -120,3 +120,21 @@ main.main > .section:not(.hero) .wrap{position:relative;z-index:1}
 @media(max-width:850px){
   main.main > .section:not(.hero)::before{opacity:.22}
 }
+
+
+/* Opening hero visibility: keep the actual portfolio introduction above all scenery. */
+#hero{position:relative;isolation:isolate;min-height:100svh}
+#hero .hero-cyber-stage{z-index:0}
+#hero .hero__inner{position:relative!important;z-index:5!important}
+#hero .hero__inner>div:first-child{position:relative;z-index:6;display:block;visibility:visible;opacity:1}
+#hero .hero__kicker,#hero .hero__identity,#hero .hero__title,#hero .hero__role,
+#hero .hero__statement,#hero .hero__cta{visibility:visible!important;opacity:1!important}
+#hero .hero__title{color:#f5f7fa!important}
+#hero .hero__role{color:#e7edf4!important}
+#hero .hero__statement{color:rgba(235,242,248,.78)!important}
+#hero .hero__cta{position:relative;z-index:7}
+#hero .hero__avatar-frame{display:block!important;flex:0 0 112px;width:112px;height:112px}
+@media(min-width:768px){
+ #hero .hero__avatar-frame{flex-basis:132px;width:132px;height:132px}
+ #hero .hero__title{font-size:clamp(3.2rem,6.4vw,6.8rem)!important}
+}
