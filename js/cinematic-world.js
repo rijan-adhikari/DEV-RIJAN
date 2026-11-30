@@ -54,9 +54,69 @@
     milkyWay: '2k_stars_milky_way.jpg'
   };
   const textureCache = new Map();
+  function fallbackMap(name) {
+    const canvas = document.createElement('canvas');
+    canvas.width = 2048; canvas.height = 1024;
+    const ctx = canvas.getContext('2d');
+    const w = canvas.width, h = canvas.height;
+    const ocean = ctx.createLinearGradient(0, 0, 0, h);
+    ocean.addColorStop(0, '#071a35'); ocean.addColorStop(.5, '#0b4772'); ocean.addColorStop(1, '#07162c');
+    ctx.fillStyle = ocean; ctx.fillRect(0, 0, w, h);
+    if (name === 'earth' || name === 'earthClouds') {
+      const continents = [
+        [[.08,.25],[.16,.13],[.24,.17],[.28,.29],[.25,.43],[.20,.52],[.17,.69],[.12,.62],[.10,.46]],
+        [[.26,.55],[.32,.59],[.34,.72],[.31,.88],[.27,.78]],
+        [[.43,.18],[.52,.13],[.59,.21],[.64,.35],[.60,.49],[.54,.52],[.51,.68],[.46,.57],[.43,.39]],
+        [[.62,.18],[.73,.14],[.84,.22],[.91,.34],[.86,.48],[.76,.51],[.70,.42],[.65,.32]],
+        [[.77,.55],[.84,.56],[.88,.67],[.84,.79],[.78,.75]]
+      ];
+      if (name === 'earth') {
+        continents.forEach((poly,i) => {
+          ctx.beginPath(); poly.forEach(([x,y],j)=>j?ctx.lineTo(x*w,y*h):ctx.moveTo(x*w,y*h)); ctx.closePath();
+          const land=ctx.createLinearGradient(0,i*120,w,h);
+          land.addColorStop(0,'#c4a46a'); land.addColorStop(.28,'#6f8b45'); land.addColorStop(.62,'#a88a55'); land.addColorStop(1,'#426b3c');
+          ctx.fillStyle=land; ctx.fill();
+          ctx.strokeStyle='rgba(225,205,151,.35)'; ctx.lineWidth=5; ctx.stroke();
+        });
+        for(let i=0;i<17000;i++){
+          const x=Math.random()*w,y=Math.random()*h;
+          ctx.fillStyle=Math.random()>.48?'rgba(220,190,120,.12)':'rgba(20,65,34,.13)';
+          ctx.fillRect(x,y,2+Math.random()*8,2+Math.random()*5);
+        }
+      } else {
+        ctx.clearRect(0,0,w,h);
+        for(let i=0;i<1800;i++){
+          const x=Math.random()*w,y=Math.random()*h;
+          ctx.fillStyle='rgba(255,255,255,'+(Math.random()*.16)+')';
+          ctx.beginPath();ctx.ellipse(x,y,12+Math.random()*55,2+Math.random()*9,Math.random(),0,Math.PI*2);ctx.fill();
+        }
+      }
+    } else if (name === 'mars') {
+      ctx.fillStyle='#a34f32';ctx.fillRect(0,0,w,h);
+      for(let i=0;i<9000;i++){ctx.fillStyle=Math.random()>.5?'rgba(65,30,24,.2)':'rgba(231,157,91,.18)';ctx.fillRect(Math.random()*w,Math.random()*h,3+Math.random()*24,2+Math.random()*10);}
+    } else {
+      const colors={sun:['#fff0a6','#e97825'],jupiter:['#d9b88c','#81533a'],saturn:['#e0c99c','#92744d'],venus:['#e6c58b','#9a6840'],mercury:['#a8a39b','#55514d'],uranus:['#b8e2e4','#4d9da8'],neptune:['#477de0','#101c68'],moon:['#b7b4ad','#55545a'],milkyWay:['#101321','#020308']};
+      const pair=colors[name]||['#a0a0a0','#303030'];ctx.fillStyle=pair[0];ctx.fillRect(0,0,w,h);
+      for(let i=0;i<3000;i++){ctx.fillStyle=pair[1];ctx.globalAlpha=.08+Math.random()*.3;ctx.fillRect(Math.random()*w,Math.random()*h,10+Math.random()*100,2+Math.random()*18);}ctx.globalAlpha=1;
+    }
+    const texture=new THREE.CanvasTexture(canvas); texture.colorSpace=THREE.SRGBColorSpace; texture.needsUpdate=true; return texture;
+  }
+  function cityLightsMap() {
+    const canvas=document.createElement('canvas');canvas.width=2048;canvas.height=1024;
+    const ctx=canvas.getContext('2d');ctx.fillStyle='#000';ctx.fillRect(0,0,2048,1024);
+    for(let i=0;i<11500;i++){
+      const x=Math.random()*2048,y=Math.random()*1024;
+      const cluster=Math.sin(x*.009)*Math.cos(y*.013)+Math.random()*.8;
+      if(cluster>.15){ctx.fillStyle=Math.random()>.8?'rgba(255,224,150,.95)':'rgba(255,190,90,.68)';ctx.fillRect(x,y,1+Math.random()*2.2,1+Math.random()*2.2);}
+    }
+    const t=new THREE.CanvasTexture(canvas);t.colorSpace=THREE.SRGBColorSpace;return t;
+  }
+  const cityLights=cityLightsMap();
   function loadMap(name, srgb = true) {
     if (!textureCache.has(name)) {
-      const texture = textureLoader.load(textureBase + textureFiles[name]);
+      const texture = textureLoader.load(textureBase + textureFiles[name], undefined, undefined, () => {
+        const fallback=fallbackMap(name); texture.image=fallback.image; texture.needsUpdate=true;
+      });
       if (srgb) texture.colorSpace = THREE.SRGBColorSpace;
       texture.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
       textureCache.set(name, texture);
@@ -95,8 +155,8 @@
   // Hero: a textured Martian world, framed to the right of the existing copy.
   const heroPlanet = addPlanet(3.45, .05, -5.5, 2.55, 0xffffff, false, 'mars');
   const heroMoon = new THREE.Mesh(new THREE.SphereGeometry(.36, 32, 24), material(0xffffff, .98, .0, 'moon'));
-  heroMoon.position.set(6.05, 1.55, -4.6); world.add(heroMoon);
-  const heroOrbit = new THREE.Mesh(new THREE.TorusGeometry(3.65, .012, 8, 180),
+  heroMoon.position.set(6.25, 1.85, -4.7); world.add(heroMoon);
+  const heroOrbit = new THREE.Mesh(new THREE.TorusGeometry(4.05, .009, 8, 180),
     new THREE.MeshBasicMaterial({ color: 0xbab3aa, transparent: true, opacity: .15 }));
   heroOrbit.position.set(3.45, .05, -5.5); heroOrbit.rotation.set(1.23, .15, -.25); world.add(heroOrbit);
 
@@ -276,7 +336,7 @@
     const y = Math.sin(progress * Math.PI * 3.4) * .34;
     camera.position.set(x, y, z);
     camera.lookAt(x + Math.sin(progress * Math.PI * 4.6) * .34, y, z - 12);
-    heroPlanet.rotation.y += reduced ? 0 : .0008;
+    heroPlanet.rotation.y += reduced ? 0 : .0008;\n    heroClouds.rotation.y += reduced ? 0 : .00105;
     heroMoon.rotation.y += reduced ? 0 : .0014;
     skillPlanet.rotation.y += reduced ? 0 : .0007;
     labShard.rotation.x += reduced ? 0 : .00035;
