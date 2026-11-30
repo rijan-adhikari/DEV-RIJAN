@@ -262,3 +262,25 @@ body { background-color: #030405; }
   .hero-car-stage__image { transform: none !important; }
   .nav, .panel, .terminal, .about-profile__details { backdrop-filter: none; -webkit-backdrop-filter: none; }
 }
+
+
+/* Minimal glass cockpit: remove command-line decoration and keep the Porsche/photo as the visual focus. */
+.hud-rail, .hero__visual, .hero__kicker .terminal, .terminal,
+.terminal--orbit, .terminal--telemetry, .terminal--security { display:none !important; }
+.hero__inner { display:block !important; }
+.hero__inner > div:first-child { max-width: min(680px, 90vw) !important; }
+.hero__title { font-size: clamp(3.4rem, 7vw, 6.6rem) !important; }
+.hero__kicker { color: rgba(255,255,255,.72) !important; letter-spacing:.16em; }
+.nav__brand { gap:0 !important; font-size:15px; letter-spacing:.02em; }
+.nav__brand-logo { display:none !important; }
+.about-profile__portrait img { opacity:1 !important; }
+.about-profile__portrait-label { display:none !important; }
+.about-profile__portrait::before { display:none !important; }
+.hero-car-hud { width:176px; padding:10px 12px; background:rgba(6,8,11,.28); }
+.hero-car-copy { opacity:.8; }
+@media (max-width:767px) {
+  .hero__visual { display:none !important; }
+  .hero__inner > div:first-child { max-width:100% !important; }
+  .hero-car-hud { display:none; }
+  .hero-car-copy { right:16px; bottom:24px; }
+}
