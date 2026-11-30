@@ -1,5 +1,5 @@
 (() => {
-	const TC = () => window.ThemeColors ? window.ThemeColors.get() : { aStr: '255, 31, 61', bStr: '168, 85, 247', aHex: '#ff1f3d', bHex: '#a855f7' };
+	const TC = () => window.ThemeColors ? window.ThemeColors.get() : { aStr: '176, 0, 32', bStr: '244, 244, 245', aHex: '#b00020', bHex: '#f4f4f5' };
 	const canvas = document.getElementById('hero-canvas');
 	if (!canvas) return;
 	const startFallback = target => {
