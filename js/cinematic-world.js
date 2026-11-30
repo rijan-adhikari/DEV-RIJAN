@@ -9,7 +9,7 @@
   const hud = document.createElement('div');
   hud.className = 'cinematic-world__readout';
   hud.setAttribute('aria-hidden', 'true');
-  hud.innerHTML = '<span>WORLD // 01</span><strong>ORIGIN — NEPAL</strong><small>SCROLL TO TRAVEL</small>';
+  hud.innerHTML = '<span>DEV RIJAN // FIELD LOG</span><strong>FROM NEPAL TO THE UNKNOWN</strong><small>SCROLL TO EXPLORE</small>';
   document.body.prepend(canvas, hud);
 
   let renderer;
@@ -35,31 +35,66 @@
   const farLight = new THREE.PointLight(0xf4f4f5, 2.4, 60);
   farLight.position.set(-5, 4, -80); scene.add(farLight);
 
+  const textureLoader = new THREE.TextureLoader();
+  textureLoader.setCrossOrigin('anonymous');
+  const textureBase = 'https://cloud.solarsystemscope.com/textures/download/';
+  const textureFiles = {
+    sun: '2k_sun.jpg',
+    mercury: '2k_mercury.jpg',
+    venus: '2k_venus_surface.jpg',
+    earth: '2k_earth_daymap.jpg',
+    earthClouds: '2k_earth_clouds.jpg',
+    mars: '2k_mars.jpg',
+    jupiter: '2k_jupiter.jpg',
+    saturn: '2k_saturn.jpg',
+    saturnRings: '2k_saturn_ring_alpha.png',
+    uranus: '2k_uranus.jpg',
+    neptune: '2k_neptune.jpg',
+    moon: '2k_moon.jpg',
+    milkyWay: '2k_stars_milky_way.jpg'
+  };
+  const textureCache = new Map();
+  function loadMap(name) {
+    if (!textureCache.has(name)) {
+      const texture = textureLoader.load(textureBase + textureFiles[name]);
+      texture.colorSpace = THREE.SRGBColorSpace;
+      texture.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
+      textureCache.set(name, texture);
+    }
+    return textureCache.get(name);
+  }
   const world = new THREE.Group();
   scene.add(world);
   const red = 0xb00020, white = 0xf4f4f5, dark = 0x10070a;
-  const material = (color, roughness = .72, metalness = .18) =>
-    new THREE.MeshStandardMaterial({ color, roughness, metalness });
-  const addPlanet = (x, y, z, radius, color, ringed = false) => {
+  const material = (color, roughness = .86, metalness = .02, mapName = null) => {
+    const mat = new THREE.MeshStandardMaterial({ color, roughness, metalness });
+    if (mapName) {
+      mat.map = loadMap(mapName);
+      mat.needsUpdate = true;
+    }
+    return mat;
+  };
+  const addPlanet = (x, y, z, radius, color, ringed = false, mapName = null) => {
     const group = new THREE.Group(); group.position.set(x, y, z); world.add(group);
-    const sphere = new THREE.Mesh(new THREE.SphereGeometry(radius, 64, 48), material(color, .88, .12));
+    const sphere = new THREE.Mesh(new THREE.SphereGeometry(radius, 72, 56), material(color, .9, .01, mapName));
     group.add(sphere);
-    const haze = new THREE.Mesh(new THREE.SphereGeometry(radius * 1.045, 48, 32),
-      new THREE.MeshBasicMaterial({ color: red, transparent: true, opacity: .11, side: THREE.BackSide, blending: THREE.AdditiveBlending, depthWrite: false }));
-    group.add(haze);
+    if (mapName === 'earth' || mapName === 'venus' || mapName === 'neptune') {
+      const atmosphereColor = mapName === 'earth' ? 0x78b8ed : mapName === 'venus' ? 0xd5a66b : 0x547be1;
+      const haze = new THREE.Mesh(new THREE.SphereGeometry(radius * 1.025, 48, 32),
+        new THREE.MeshBasicMaterial({ color: atmosphereColor, transparent: true, opacity: .075, side: THREE.BackSide, blending: THREE.AdditiveBlending, depthWrite: false }));
+      group.add(haze);
+    }
     if (ringed) {
-      const r1 = new THREE.Mesh(new THREE.TorusGeometry(radius * 1.48, radius * .012, 8, 160),
-        new THREE.MeshBasicMaterial({ color: white, transparent: true, opacity: .58 }));
-      const r2 = new THREE.Mesh(new THREE.TorusGeometry(radius * 1.7, radius * .006, 6, 160),
-        new THREE.MeshBasicMaterial({ color: red, transparent: true, opacity: .85 }));
-      r1.rotation.set(1.18, .2, -.3); r2.rotation.copy(r1.rotation); group.add(r1, r2);
+      const ring = new THREE.Mesh(new THREE.TorusGeometry(radius * 1.55, radius * .012, 8, 180),
+        new THREE.MeshBasicMaterial({ color: 0xc5b7a6, transparent: true, opacity: .32 }));
+      ring.rotation.set(1.18, .2, -.3); group.add(ring);
     }
     return group;
   };
 
   // Hero: a large physical-looking red world, framed to the right of the existing copy.
-  const heroPlanet = addPlanet(3.45, .05, -5.5, 2.55, 0x510817, true);
-  const heroMoon = new THREE.Mesh(new THREE.SphereGeometry(.36, 32, 24), material(0xbfc0c4, .98, .02));
+  const heroPlanet = addPlanet(3.45, .05, -5.5, 2.55, 0xffffff, false, 'mars');
+  const heroMoon = new THREE.Mesh(new THREE.SphereGeometry(.36, 32, 24), material(0xffffff, .98, .0, 'moon'));
   heroMoon.position.set(6.05, 1.55, -4.6); world.add(heroMoon);
   const heroOrbit = new THREE.Mesh(new THREE.TorusGeometry(3.65, .012, 8, 180),
     new THREE.MeshBasicMaterial({ color: white, transparent: true, opacity: .34 }));
@@ -68,190 +103,107 @@
   // Spatial landmarks form one continuous route through the portfolio sections.
   const portal = (z, x, radius, tilt = .35) => {
     const g = new THREE.Group(); g.position.set(x, 0, z); world.add(g);
-    for (let i = 0; i < 3; i++) {
-      const ring = new THREE.Mesh(new THREE.TorusGeometry(radius + i * .42, i === 1 ? .018 : .009, 8, 180),
-        new THREE.MeshBasicMaterial({ color: i === 1 ? white : red, transparent: true, opacity: i === 1 ? .48 : .68 }));
-      ring.rotation.set(tilt + i * .08, .18, -.22); g.add(ring);
-    }
-    const core = new THREE.Mesh(new THREE.IcosahedronGeometry(.12, 1),
-      new THREE.MeshBasicMaterial({ color: white, wireframe: true, transparent: true, opacity: .85 }));
-    g.add(core); return g;
+    const ring = new THREE.Mesh(new THREE.TorusGeometry(radius, .012, 6, 180),
+      new THREE.MeshBasicMaterial({ color: 0x9d9690, transparent: true, opacity: .25 }));
+    ring.rotation.set(tilt, .18, -.22); g.add(ring);
+    const beacon = new THREE.Mesh(new THREE.SphereGeometry(.055, 16, 12),
+      new THREE.MeshBasicMaterial({ color: 0xb00020, transparent: true, opacity: .8 }));
+    beacon.position.set(radius, 0, 0); g.add(beacon);
+    return g;
   };
   const aboutGate = portal(-25, -2.1, 3.0, .65);
-  const skillPlanet = addPlanet(2.5, .35, -47, 1.75, 0x390712, true);
-  const labShard = new THREE.Mesh(new THREE.IcosahedronGeometry(2.35, 1),
-    new THREE.MeshStandardMaterial({ color: 0x5d0719, roughness: .35, metalness: .55, flatShading: true, wireframe: false }));
-  labShard.position.set(-2.6, .1, -68); labShard.rotation.set(.3, .4, .2); world.add(labShard);
+  const skillPlanet = addPlanet(2.5, .35, -47, 1.75, 0xffffff, false, 'jupiter');
+  const labShard = addPlanet(-2.6, .1, -68, 1.85, 0xffffff, false, 'mars');
   const projectGate = portal(-89, 2.2, 3.8, 1.0);
-  const githubPlanet = addPlanet(-2.4, -.2, -111, 1.3, 0x4a0716, false);
-  const eduMoon = new THREE.Mesh(new THREE.SphereGeometry(1.65, 48, 32), material(0x77777d, .98, .04));
+  const githubPlanet = addPlanet(-2.4, -.2, -111, 1.3, 0xffffff, false, 'earth');
+  const eduMoon = new THREE.Mesh(new THREE.SphereGeometry(1.65, 64, 48), material(0xffffff, .98, .0, 'moon'));
   eduMoon.position.set(2.1, .4, -132); world.add(eduMoon);
   const certGate = portal(-151, -2.1, 2.5, .45);
-  const journeyCore = new THREE.Mesh(new THREE.OctahedronGeometry(2.1, 1),
-    new THREE.MeshStandardMaterial({ color: 0x65091c, roughness: .28, metalness: .68, flatShading: true }));
+  const journeyCore = new THREE.Mesh(new THREE.SphereGeometry(1.8, 64, 48), material(0xffffff, .9, .01, 'saturn'));
   journeyCore.position.set(2.4, 0, -171); world.add(journeyCore);
   const contactSun = new THREE.Mesh(new THREE.SphereGeometry(3.0, 48, 32),
-    new THREE.MeshBasicMaterial({ color: 0x7b0b22, transparent: true, opacity: .72 }));
+    new THREE.MeshBasicMaterial({ color: 0xffffff, map: loadMap('sun'), transparent: true, opacity: .94 }));
   contactSun.position.set(-1.2, .1, -194); world.add(contactSun);
-  const contactHalo = new THREE.Mesh(new THREE.TorusGeometry(4.2, .018, 8, 180),
-    new THREE.MeshBasicMaterial({ color: white, transparent: true, opacity: .48 }));
+  const contactHalo = new THREE.Mesh(new THREE.TorusGeometry(4.2, .009, 8, 180),
+    new THREE.MeshBasicMaterial({ color: 0xc9b8a8, transparent: true, opacity: .22 }));
   contactHalo.position.copy(contactSun.position); contactHalo.rotation.set(1.1, .3, .2); world.add(contactHalo);
 
-  // A distant Solar System with more natural planetary palettes and procedural surface detail.
-  // The layout remains stylized for visibility, but materials, lighting and textures aim for a more
-  // astronomical appearance rather than flat colored spheres.
+  // A distant, restrained Solar System vista built from real mapped planetary surfaces.
+  // Planetary textures: Solar System Scope, CC BY 4.0 (see public/ASSET-CREDITS.txt).
   const solarSystem = new THREE.Group();
-  solarSystem.position.set(-17.5, 7.5, -112);
-  solarSystem.rotation.set(.28, -.16, -.34);
+  solarSystem.position.set(-10.5, 5.2, -112);
+  solarSystem.scale.setScalar(.56);
+  solarSystem.rotation.set(.18, -.12, -.24);
   world.add(solarSystem);
 
-  const sun = new THREE.Mesh(new THREE.SphereGeometry(2.65, 96, 64),
-    new THREE.MeshBasicMaterial({ color: 0xfff0c2 }));
+  const sun = new THREE.Mesh(new THREE.SphereGeometry(2.55, 96, 64),
+    new THREE.MeshBasicMaterial({ map: loadMap('sun'), color: 0xffffff }));
   solarSystem.add(sun);
-  const sunGlow = new THREE.Mesh(new THREE.SphereGeometry(3.35, 64, 48),
-    new THREE.MeshBasicMaterial({ color: 0xffb45e, transparent: true, opacity: .13, side: THREE.BackSide, blending: THREE.AdditiveBlending, depthWrite: false }));
-  solarSystem.add(sunGlow);
-  const sunCorona = new THREE.Mesh(new THREE.SphereGeometry(3.8, 48, 32),
-    new THREE.MeshBasicMaterial({ color: 0xffd08a, transparent: true, opacity: .045, side: THREE.BackSide, blending: THREE.AdditiveBlending, depthWrite: false }));
+  const sunCorona = new THREE.Mesh(new THREE.SphereGeometry(3.0, 64, 48),
+    new THREE.MeshBasicMaterial({ color: 0xffc17a, transparent: true, opacity: .055, side: THREE.BackSide, blending: THREE.AdditiveBlending, depthWrite: false }));
   solarSystem.add(sunCorona);
-  const sunLight = new THREE.PointLight(0xffd39a, 13, 100);
-  sunLight.position.set(0, 0, 0);
+  const sunLight = new THREE.PointLight(0xffd4a1, 10, 90);
   solarSystem.add(sunLight);
-
-  // Create small equirectangular texture maps with planet-specific surface patterns.
-  // Canvas textures keep this self-contained: no external image requests or downloads.
-  function planetTexture(kind) {
-    const canvas = document.createElement('canvas');
-    canvas.width = 512; canvas.height = 256;
-    const ctx = canvas.getContext('2d');
-    const palettes = {
-      mercury: ['#5e5a55','#aaa39a','#77716b','#d0c8bc'],
-      venus: ['#a9824e','#d8bd86','#f0d9a6','#b99460'],
-      earth: ['#071d49','#1763a0','#2f8c58','#a5a06a','#e5e1d4'],
-      mars: ['#713b2b','#ad6044','#d18a62','#8b4937'],
-      jupiter: ['#b58c69','#e0c2a0','#f0d9b8','#8b604b','#c69b79'],
-      saturn: ['#a58c68','#d7c49c','#eee0bd','#8e785d'],
-      uranus: ['#5b9fa8','#91c9ca','#b4dfd9','#6faeb5'],
-      neptune: ['#163c86','#2858b5','#477bd2','#102e70']
-    };
-    const p=palettes[kind];
-    const gradient=ctx.createLinearGradient(0,0,0,256);
-    p.forEach((c,i)=>gradient.addColorStop(i/(p.length-1),c));
-    ctx.fillStyle=gradient; ctx.fillRect(0,0,512,256);
-
-    if(kind==='earth') {
-      // Broad irregular continent silhouettes, repeated across the map seam.
-      ctx.fillStyle='#56834b';
-      const land=[
-        [[45,66],[82,42],[119,49],[143,77],[129,105],[107,116],[91,150],[68,139],[55,111]],
-        [[145,145],[174,132],[190,153],[184,190],[165,224],[151,199]],
-        [[248,57],[278,43],[305,55],[326,78],[314,105],[291,111],[276,91],[253,91]],
-        [[293,120],[329,112],[354,133],[347,168],[328,190],[306,172]],
-        [[385,63],[418,48],[451,62],[466,91],[442,109],[414,99]],
-        [[442,175],[465,164],[480,185],[465,210],[445,202]]
-      ];
-      land.forEach(poly=>{ctx.beginPath();poly.forEach((pt,i)=>i?ctx.lineTo(...pt):ctx.moveTo(...pt));ctx.closePath();ctx.fill();});
-      ctx.globalAlpha=.26; ctx.fillStyle='#d9e8ed';
-      for(let i=0;i<34;i++){const x=(i*83)%512,y=(i*47)%256;ctx.beginPath();ctx.ellipse(x,y,18+(i%5)*5,3+(i%3)*2,(i%7)*.3,0,Math.PI*2);ctx.fill();}
-      ctx.globalAlpha=1;
-    } else if(kind==='jupiter'||kind==='saturn'||kind==='uranus'||kind==='neptune') {
-      // Gas/ice giant banding with soft turbulent edges.
-      for(let i=0;i<46;i++){
-        const y=i*6-2, wave=Math.sin(i*.72)*3.5;
-        ctx.globalAlpha=.10+(i%4)*.035;
-        ctx.fillStyle=p[(i+2)%p.length];
-        ctx.fillRect(0,y+wave,512,2+(i%5));
-      }
-      if(kind==='jupiter'){
-        ctx.globalAlpha=.78; ctx.fillStyle='#a95f45';
-        ctx.beginPath();ctx.ellipse(342,145,35,13,-.12,0,Math.PI*2);ctx.fill();
-        ctx.globalAlpha=.3;ctx.fillStyle='#f1d7b2';
-        ctx.beginPath();ctx.ellipse(342,140,31,7,-.12,0,Math.PI*2);ctx.fill();
-      }
-      ctx.globalAlpha=1;
-    } else if(kind==='mercury'||kind==='mars') {
-      // Crater fields: overlapping shaded circles at varied scales.
-      for(let i=0;i<115;i++){
-        const x=(i*137)%512,y=(i*71)%256,r=2+(i%8)*1.8;
-        ctx.globalAlpha=.10+(i%3)*.045;ctx.strokeStyle=i%2?'#281f1b':'#f1d5bd';ctx.lineWidth=1.5;
-        ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.stroke();
-        ctx.globalAlpha=.08;ctx.fillStyle='#241c18';ctx.beginPath();ctx.arc(x+1,y+1,r*.72,0,Math.PI*2);ctx.fill();
-      }
-      ctx.globalAlpha=1;
-    } else {
-      // Venus: dense, soft cloud streaks.
-      for(let i=0;i<55;i++){
-        ctx.globalAlpha=.08+(i%3)*.04;ctx.strokeStyle=i%2?'#f8e3b7':'#7e5a36';ctx.lineWidth=2+(i%4);
-        ctx.beginPath();ctx.moveTo(0,i*5);ctx.bezierCurveTo(130,i*5-18,350,i*5+18,512,i*5-4);ctx.stroke();
-      }
-      ctx.globalAlpha=1;
-    }
-    // Subtle fine-grain variation prevents the maps looking perfectly smooth.
-    for(let i=0;i<1800;i++){
-      const v=(i*53)%512,w=(i*97)%256;
-      ctx.fillStyle=i%2?'rgba(255,255,255,.035)':'rgba(0,0,0,.035)';
-      ctx.fillRect(v,w,1,1);
-    }
-    const tex=new THREE.CanvasTexture(canvas);
-    tex.colorSpace=THREE.SRGBColorSpace;
-    tex.anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy());
-    return tex;
-  }
 
   const solarBodies = [];
   const solarSpecs = [
-    { name:'Mercury', kind:'mercury', orbit:4.1, radius:.24, speed:.010 },
-    { name:'Venus', kind:'venus', orbit:5.6, radius:.38, speed:.0075 },
-    { name:'Earth', kind:'earth', orbit:7.5, radius:.43, speed:.006 },
-    { name:'Mars', kind:'mars', orbit:9.5, radius:.32, speed:.0048 },
-    { name:'Jupiter', kind:'jupiter', orbit:12.8, radius:1.05, speed:.0032 },
-    { name:'Saturn', kind:'saturn', orbit:16.2, radius:.82, speed:.0025 },
-    { name:'Uranus', kind:'uranus', orbit:19.1, radius:.58, speed:.0019 },
-    { name:'Neptune', kind:'neptune', orbit:21.8, radius:.56, speed:.0015 }
+    { name:'Mercury', map:'mercury', orbit:4.1, radius:.24, speed:.0010 },
+    { name:'Venus', map:'venus', orbit:5.6, radius:.38, speed:.00075 },
+    { name:'Earth', map:'earth', orbit:7.5, radius:.43, speed:.0006 },
+    { name:'Mars', map:'mars', orbit:9.5, radius:.32, speed:.00048 },
+    { name:'Jupiter', map:'jupiter', orbit:12.8, radius:1.05, speed:.00032 },
+    { name:'Saturn', map:'saturn', orbit:16.2, radius:.82, speed:.00025 },
+    { name:'Uranus', map:'uranus', orbit:19.1, radius:.58, speed:.00019 },
+    { name:'Neptune', map:'neptune', orbit:21.8, radius:.56, speed:.00015 }
   ];
   solarSpecs.forEach((spec,index)=>{
     const orbit=new THREE.Group();
-    orbit.rotation.z=(index%2?1:-1)*(.035+index*.012);
+    orbit.rotation.z=(index%2?1:-1)*(.018+index*.009);
     solarSystem.add(orbit);
     const track=new THREE.Mesh(
-      new THREE.TorusGeometry(spec.orbit,.009,6,200),
-      new THREE.MeshBasicMaterial({color:0xb8b3ac,transparent:true,opacity:.13})
+      new THREE.TorusGeometry(spec.orbit,.008,5,180),
+      new THREE.MeshBasicMaterial({color:0xbcb5aa,transparent:true,opacity:.10})
     );
     track.rotation.x=Math.PI/2; orbit.add(track);
 
-    const texture=planetTexture(spec.kind);
-    const planetMat=new THREE.MeshStandardMaterial({
-      map:texture, roughness:spec.kind==='earth'?.94:.88, metalness:0,
-      emissive:0x080808, emissiveIntensity:.12
-    });
-    const planet=new THREE.Mesh(new THREE.SphereGeometry(spec.radius,64,48),planetMat);
-    planet.position.set(spec.orbit,0,0); orbit.add(planet);
+    const planet=new THREE.Mesh(
+      new THREE.SphereGeometry(spec.radius,64,48),
+      new THREE.MeshStandardMaterial({map:loadMap(spec.map),roughness:.94,metalness:0})
+    );
+    planet.position.set(spec.orbit,0,0);
+    orbit.add(planet);
 
-    // Thin atmospheric limb on Earth, Venus and the ice giants.
-    const atmospheres={
-      Earth:0x6da9dc, Venus:0xd9b77d, Uranus:0x8bd3d5, Neptune:0x4d79d8
-    };
-    if(atmospheres[spec.name]){
-      const atmosphere=new THREE.Mesh(new THREE.SphereGeometry(spec.radius*1.035,48,32),
-        new THREE.MeshBasicMaterial({color:atmospheres[spec.name],transparent:true,opacity:.10,side:THREE.BackSide,blending:THREE.AdditiveBlending,depthWrite:false}));
-      planet.add(atmosphere);
-    }
-    if(spec.name==='Saturn'){
-      const ringMat=new THREE.MeshStandardMaterial({color:0xc9b58e,roughness:.94,metalness:0,side:THREE.DoubleSide});
-      const rings=new THREE.Mesh(new THREE.RingGeometry(spec.radius*1.18,spec.radius*2.05,128),
-        ringMat);
-      rings.rotation.x=Math.PI/2.35;
-      rings.material.opacity=.82; rings.material.transparent=true;
+    if(spec.name==='Earth'){
+      const clouds=new THREE.Mesh(
+        new THREE.SphereGeometry(spec.radius*1.012,48,32),
+        new THREE.MeshStandardMaterial({map:loadMap('earthClouds'),transparent:true,opacity:.22,roughness:1,depthWrite:false})
+      );
+      planet.add(clouds);
+      solarBodies.push({orbit,planet,clouds,speed:spec.speed});
+    } else if(spec.name==='Saturn'){
+      const rings=new THREE.Mesh(
+        new THREE.RingGeometry(spec.radius*1.2,spec.radius*2.15,128),
+        new THREE.MeshBasicMaterial({color:0xd5c6a9,map:loadMap('saturnRings'),alphaMap:loadMap('saturnRings'),transparent:true,opacity:.82,side:THREE.DoubleSide,depthWrite:false})
+      );
+      rings.rotation.x=Math.PI/2.25;
       planet.add(rings);
-      const outerRing=new THREE.Mesh(new THREE.RingGeometry(spec.radius*2.08,spec.radius*2.2,128),
-        new THREE.MeshBasicMaterial({color:0x9d8b70,transparent:true,opacity:.32,side:THREE.DoubleSide}));
-      outerRing.rotation.copy(rings.rotation); planet.add(outerRing);
+      solarBodies.push({orbit,planet,rings,speed:spec.speed});
+    } else {
+      solarBodies.push({orbit,planet,speed:spec.speed});
     }
-    solarBodies.push({orbit,planet,speed:spec.speed});
   });
 
+  // A low-contrast Milky Way sky sphere adds depth without competing with page content.
+  const galaxy = new THREE.Mesh(
+    new THREE.SphereGeometry(238,48,32),
+    new THREE.MeshBasicMaterial({map:loadMap('milkyWay'),side:THREE.BackSide,transparent:true,opacity:.38,depthWrite:false})
+  );
+  galaxy.position.set(0,0,-82);
+  galaxy.renderOrder = -5;
+  world.add(galaxy);
+
   // Deep-space star field distributed along the entire camera route.
-  const starCount = innerWidth < 768 ? 900 : 1700;
+  const starCount = innerWidth < 768 ? 420 : 760;
   const starPositions = new Float32Array(starCount * 3);
   for (let i = 0; i < starCount; i++) {
     starPositions[i * 3] = (Math.random() - .5) * 44;
@@ -260,7 +212,7 @@
   }
   const starGeo = new THREE.BufferGeometry();
   starGeo.setAttribute('position', new THREE.BufferAttribute(starPositions, 3));
-  const stars = new THREE.Points(starGeo, new THREE.PointsMaterial({ color: white, size: .035, transparent: true, opacity: .72 }));
+  const stars = new THREE.Points(starGeo, new THREE.PointsMaterial({ color: 0xd9d4ce, size: .022, transparent: true, opacity: .42 }));
   world.add(stars);
 
   // A pair of long, subtly glowing rails gives the camera a sense of forward motion.
@@ -311,7 +263,7 @@
   }
   function render() {
     const progress = currentProgress;
-    const z = 9 - progress * 180;
+    const z = 9 - progress * 204;
     const x = Math.sin(progress * Math.PI * 5.2) * .9;
     const y = Math.sin(progress * Math.PI * 3.4) * .34;
     camera.position.set(x, y, z);
@@ -327,6 +279,7 @@
     if (!reduced) solarBodies.forEach(body => {
       body.orbit.rotation.y += body.speed;
       body.planet.rotation.y += body.speed * 1.8;
+      if (body.clouds) body.clouds.rotation.y += body.speed * 1.35;
     });
     sun.rotation.y += reduced ? 0 : .00025;
     renderer.render(scene, camera);
