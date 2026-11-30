@@ -1,0 +1,15 @@
+PLANETARY TEXTURE ASSETS
+
+Planetary surface maps, Earth cloud map, Saturn ring alpha map, Moon map, Sun map,
+and Milky Way star map are sourced from Solar System Scope.
+
+Source: https://www.solarsystemscope.com/textures/
+Asset host: https://cloud.solarsystemscope.com/textures/
+License: Creative Commons Attribution 4.0 International (CC BY 4.0)
+License text: https://creativecommons.org/licenses/by/4.0/
+
+The maps are based on NASA elevation and spacecraft imagery data and have been
+color-adjusted by Solar System Scope. They are used here as visual assets, not
+for scientific measurement or scale-accurate simulation.
+
+This site’s solar-system arrangement is an artistic, scaled presentation.
