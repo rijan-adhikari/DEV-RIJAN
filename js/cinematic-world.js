@@ -336,7 +336,8 @@
     const y = Math.sin(progress * Math.PI * 3.4) * .34;
     camera.position.set(x, y, z);
     camera.lookAt(x + Math.sin(progress * Math.PI * 4.6) * .34, y, z - 12);
-    heroPlanet.rotation.y += reduced ? 0 : .0008;\n    heroClouds.rotation.y += reduced ? 0 : .00105;
+    heroPlanet.rotation.y += reduced ? 0 : .0008;
+    heroClouds.rotation.y += reduced ? 0 : .00105;
     heroMoon.rotation.y += reduced ? 0 : .0014;
     skillPlanet.rotation.y += reduced ? 0 : .0007;
     labShard.rotation.x += reduced ? 0 : .00035;
