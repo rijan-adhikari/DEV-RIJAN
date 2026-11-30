@@ -27,12 +27,12 @@
   renderer.setSize(innerWidth, innerHeight, false);
   renderer.setClearColor(0x000000, 0);
 
-  scene.add(new THREE.AmbientLight(0x777078, 1.15));
-  const key = new THREE.DirectionalLight(0xffffff, 2.0);
+  scene.add(new THREE.AmbientLight(0x777078, .42));
+  const key = new THREE.DirectionalLight(0xffffff, 1.15);
   key.position.set(-7, 8, 12); scene.add(key);
-  const redLight = new THREE.PointLight(0xb00020, 5, 48);
+  const redLight = new THREE.PointLight(0xb00020, 1.25, 30);
   redLight.position.set(4, 1, -8); scene.add(redLight);
-  const farLight = new THREE.PointLight(0xf4f4f5, 2.4, 60);
+  const farLight = new THREE.PointLight(0xf4f4f5, 1.1, 60);
   farLight.position.set(-5, 4, -80); scene.add(farLight);
 
   const textureLoader = new THREE.TextureLoader();
@@ -65,7 +65,7 @@
   }
   const world = new THREE.Group();
   scene.add(world);
-  const red = 0xb00020, white = 0xf4f4f5, dark = 0x10070a;
+  const red = 0xb00020, white = 0xf4f4f5;
   const material = (color, roughness = .86, metalness = .02, mapName = null) => {
     const mat = new THREE.MeshStandardMaterial({ color, roughness, metalness });
     if (mapName) {
@@ -97,7 +97,7 @@
   const heroMoon = new THREE.Mesh(new THREE.SphereGeometry(.36, 32, 24), material(0xffffff, .98, .0, 'moon'));
   heroMoon.position.set(6.05, 1.55, -4.6); world.add(heroMoon);
   const heroOrbit = new THREE.Mesh(new THREE.TorusGeometry(3.65, .012, 8, 180),
-    new THREE.MeshBasicMaterial({ color: white, transparent: true, opacity: .34 }));
+    new THREE.MeshBasicMaterial({ color: 0xbab3aa, transparent: true, opacity: .15 }));
   heroOrbit.position.set(3.45, .05, -5.5); heroOrbit.rotation.set(1.23, .15, -.25); world.add(heroOrbit);
 
   // Spatial landmarks form one continuous route through the portfolio sections.
@@ -131,8 +131,8 @@
   // A distant, restrained Solar System vista built from real mapped planetary surfaces.
   // Planetary textures: Solar System Scope, CC BY 4.0 (see public/ASSET-CREDITS.txt).
   const solarSystem = new THREE.Group();
-  solarSystem.position.set(-10.5, 5.2, -112);
-  solarSystem.scale.setScalar(.56);
+  solarSystem.position.set(-4.2, 3.8, -112);
+  solarSystem.scale.setScalar(.48);
   solarSystem.rotation.set(.18, -.12, -.24);
   world.add(solarSystem);
 
