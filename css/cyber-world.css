@@ -154,3 +154,41 @@ body::before{
 }
 #hero{overflow:hidden}
 #hero .hero-cyber-stage{display:block!important;visibility:visible!important}
+
+
+/* Restore Rijan's original portrait in the opening hero. */
+#hero .hero__identity{
+  display:flex!important;
+  align-items:center!important;
+  gap:clamp(14px,2vw,24px)!important;
+  visibility:visible!important;
+  opacity:1!important;
+}
+#hero .hero__avatar-frame{
+  display:block!important;
+  position:relative!important;
+  flex:0 0 132px!important;
+  width:132px!important;
+  height:132px!important;
+  min-width:132px!important;
+  overflow:hidden!important;
+  border:2px solid #b00020!important;
+  border-radius:50%!important;
+  background:#080b10!important;
+  visibility:visible!important;
+  opacity:1!important;
+  z-index:8!important;
+}
+#hero img.hero__avatar{
+  display:block!important;
+  width:100%!important;
+  height:100%!important;
+  max-width:none!important;
+  object-fit:cover!important;
+  object-position:center 28%!important;
+  visibility:visible!important;
+  opacity:1!important;
+}
+@media(max-width:600px){
+  #hero .hero__avatar-frame{flex-basis:88px!important;width:88px!important;height:88px!important;min-width:88px!important}
+}
