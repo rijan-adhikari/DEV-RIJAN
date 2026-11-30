@@ -158,7 +158,7 @@
   }
   function render() {
     const progress = currentProgress;
-    const z = 9 - progress * 211;
+    const z = 9 - progress * 180;
     const x = Math.sin(progress * Math.PI * 5.2) * .9;
     const y = Math.sin(progress * Math.PI * 3.4) * .34;
     camera.position.set(x, y, z);
