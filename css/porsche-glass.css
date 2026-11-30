@@ -383,3 +383,95 @@ body { background:#030406; color:#f5f5f6; }
 }
 @media(max-width:380px) { .glass-nav .nav-talk { display:none; }.hero__avatar-frame { bottom:-390px; } }
 @media(prefers-reduced-motion:reduce) { .porsche-shot,.porsche-shot img { transition:none; } .porsche-shot:hover { transform:none; } }
+
+
+/* === Full-site Porsche environment: replace the empty black canvas === */
+html { background:#08090c; }
+body {
+  position:relative;
+  isolation:isolate;
+  background:#08090c !important;
+}
+body::before {
+  content:"";
+  position:fixed;
+  z-index:-2;
+  inset:-3%;
+  pointer-events:none;
+  background:
+    linear-gradient(90deg,rgba(4,5,8,.58) 0%,rgba(4,5,8,.18) 48%,rgba(4,5,8,.42) 100%),
+    linear-gradient(180deg,rgba(4,5,8,.30) 0%,rgba(4,5,8,.14) 48%,rgba(4,5,8,.66) 100%),
+    url("https://images.ctfassets.net/s699s7kh1jys/252RSF4efvadqYtH1MF8BJ/e56224f0573ec1ec0d6bdf8003c8b2ed/Porche_911_GT3_RS_parked_on_racetrack_wallpaper_desktop_1.jpg?w=2200&fm=webp&q=88") center 42% / cover no-repeat;
+  filter:saturate(.88) contrast(1.08);
+  transform:scale(1.035);
+  will-change:transform;
+}
+body::after {
+  content:"";
+  position:fixed;
+  z-index:-1;
+  inset:0;
+  pointer-events:none;
+  background:
+    radial-gradient(ellipse at 72% 34%,rgba(176,0,32,.13),transparent 43%),
+    radial-gradient(ellipse at 16% 72%,rgba(160,170,190,.07),transparent 38%),
+    linear-gradient(180deg,rgba(3,4,7,.16),rgba(3,4,7,.34));
+}
+#cinematic-world {
+  opacity:.24 !important;
+  mix-blend-mode:screen;
+  pointer-events:none;
+}
+main.main, footer.footer { background:transparent !important; }
+main.main > .section {
+  background:linear-gradient(180deg,rgba(5,7,11,.10),rgba(5,7,11,.28)) !important;
+}
+main.main > .section:nth-child(even) {
+  background:linear-gradient(180deg,rgba(5,7,11,.18),rgba(5,7,11,.34)) !important;
+}
+.hero {
+  background:transparent !important;
+}
+.hero::before {
+  background:
+    linear-gradient(90deg,rgba(3,4,7,.58) 0%,rgba(3,4,7,.20) 45%,rgba(3,4,7,.12) 100%),
+    linear-gradient(0deg,rgba(3,4,7,.42),transparent 28%,rgba(3,4,7,.12));
+}
+.hero-car-stage { z-index:-1; opacity:.58; }
+.hero-car-stage::before {
+  background:
+    linear-gradient(90deg,rgba(3,4,7,.30),rgba(3,4,7,.02) 46%,rgba(3,4,7,.18)),
+    linear-gradient(0deg,rgba(3,4,7,.20),transparent 32%,rgba(3,4,7,.08));
+}
+.hero-car-stage::after { opacity:.08; }
+.hero-car-stage__image {
+  width:min(100vw,1680px);
+  right:-1vw;
+  object-fit:cover;
+  object-position:center 54%;
+  filter:contrast(1.12) saturate(.9) brightness(.88) drop-shadow(0 35px 70px rgba(0,0,0,.42));
+}
+.porsche-gallery, #about, #skills, #cyber-lab, #projects, #github, #education, #certifications, #journey, #contact {
+  background:transparent !important;
+}
+.panel, .project-card, .skill-group, .tool-card, .education-item, .cert-item,
+.timeline__item, .contact__intro, .portfolio-contact, .lab, .github-panel,
+.about-profile__details, .porsche-shot {
+  background-color:rgba(8,10,14,.26) !important;
+  backdrop-filter:blur(26px) saturate(150%) !important;
+  -webkit-backdrop-filter:blur(26px) saturate(150%) !important;
+}
+@media(max-width:680px) {
+ body::before {
+   background-position:58% center;
+   filter:saturate(.8) contrast(1.04) brightness(.72);
+ }
+ body::after {
+   background:linear-gradient(180deg,rgba(3,4,7,.38),rgba(3,4,7,.28) 42%,rgba(3,4,7,.58));
+ }
+ .hero-car-stage { opacity:.38; }
+ .hero-car-stage__image { object-position:58% center; }
+}
+@media(prefers-reduced-motion:reduce) {
+ body::before { transform:none; }
+}
