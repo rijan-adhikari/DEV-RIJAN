@@ -47,4 +47,41 @@
     portrait.addEventListener('error', () => portraitFrame.classList.remove('has-photo'), { once: true });
     revealPortrait();
   }
+
+
+  // Compact glass navigation: keep the mobile menu tactile and the active tab clear.
+  const nav = document.querySelector('.glass-nav');
+  const navToggle = document.getElementById('nav-toggle');
+  if (nav && navToggle) {
+    navToggle.addEventListener('click', () => {
+      const open = nav.classList.toggle('menu-open');
+      navToggle.setAttribute('aria-expanded', String(open));
+    });
+    nav.querySelectorAll('.nav__links a').forEach(link => link.addEventListener('click', () => {
+      nav.classList.remove('menu-open');
+      navToggle.setAttribute('aria-expanded', 'false');
+    }));
+  }
+
+  // Gentle pointer-driven depth on gallery cards; no continuous animation loop.
+  const galleryCards = document.querySelectorAll('.porsche-shot');
+  const finePointer = window.matchMedia('(hover:hover) and (pointer:fine)').matches;
+  if (finePointer && !reduced) galleryCards.forEach(card => {
+    card.addEventListener('pointermove', event => {
+      const r = card.getBoundingClientRect();
+      const px = (event.clientX - r.left) / r.width - .5;
+      const py = (event.clientY - r.top) / r.height - .5;
+      card.style.transform = 'perspective(900px) rotateX(' + (-py * 4).toFixed(2) + 'deg) rotateY(' + (px * 5).toFixed(2) + 'deg) translateY(-3px)';
+    });
+    card.addEventListener('pointerleave', () => { card.style.transform = ''; });
+  });
+
+  // Reveal gallery cards only when they enter view.
+  if ('IntersectionObserver' in window) {
+    const galleryObserver = new IntersectionObserver(entries => entries.forEach(entry => {
+      if (entry.isIntersecting) { entry.target.classList.add('is-in-view'); galleryObserver.unobserve(entry.target); }
+    }), { threshold: .12 });
+    galleryCards.forEach(card => galleryObserver.observe(card));
+  }
+
 })();
