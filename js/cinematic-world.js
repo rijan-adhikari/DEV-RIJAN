@@ -97,6 +97,63 @@
     new THREE.MeshBasicMaterial({ color: white, transparent: true, opacity: .48 }));
   contactHalo.position.copy(contactSun.position); contactHalo.rotation.set(1.1, .3, .2); world.add(contactHalo);
 
+  // A distant, recognizable Solar System sits behind the foreground journey.
+  // Its scale is stylized for visibility, while the camera passes it as a background vista.
+  const solarSystem = new THREE.Group();
+  solarSystem.position.set(-17.5, 7.5, -112);
+  solarSystem.rotation.set(.28, -.16, -.34);
+  world.add(solarSystem);
+
+  const sun = new THREE.Mesh(new THREE.SphereGeometry(2.65, 64, 48),
+    new THREE.MeshBasicMaterial({ color: 0xffc27a }));
+  solarSystem.add(sun);
+  const sunGlow = new THREE.Mesh(new THREE.SphereGeometry(3.25, 48, 32),
+    new THREE.MeshBasicMaterial({ color: 0xb00020, transparent: true, opacity: .16, side: THREE.BackSide, blending: THREE.AdditiveBlending, depthWrite: false }));
+  solarSystem.add(sunGlow);
+  const sunLight = new THREE.PointLight(0xffa45e, 8, 95);
+  sunLight.position.set(0, 0, 0);
+  solarSystem.add(sunLight);
+
+  const solarBodies = [];
+  const solarSpecs = [
+    { name: 'Mercury', orbit: 4.1, radius: .24, color: 0x9c9188, speed: .010 },
+    { name: 'Venus', orbit: 5.6, radius: .38, color: 0xd8b78c, speed: .0075 },
+    { name: 'Earth', orbit: 7.5, radius: .43, color: 0x4c83b8, speed: .006 },
+    { name: 'Mars', orbit: 9.5, radius: .32, color: 0xb85d45, speed: .0048 },
+    { name: 'Jupiter', orbit: 12.8, radius: 1.05, color: 0xc5a27e, speed: .0032 },
+    { name: 'Saturn', orbit: 16.2, radius: .82, color: 0xd6c29a, speed: .0025 },
+    { name: 'Uranus', orbit: 19.1, radius: .58, color: 0x8bbac2, speed: .0019 },
+    { name: 'Neptune', orbit: 21.8, radius: .56, color: 0x5277c7, speed: .0015 }
+  ];
+  solarSpecs.forEach((spec, index) => {
+    const orbit = new THREE.Group();
+    orbit.rotation.z = (index % 2 ? 1 : -1) * (.035 + index * .012);
+    solarSystem.add(orbit);
+    const track = new THREE.Mesh(
+      new THREE.TorusGeometry(spec.orbit, .012, 6, 180),
+      new THREE.MeshBasicMaterial({ color: index % 2 ? white : red, transparent: true, opacity: .22 })
+    );
+    track.rotation.x = Math.PI / 2;
+    orbit.add(track);
+    const planet = new THREE.Mesh(new THREE.SphereGeometry(spec.radius, 32, 24),
+      new THREE.MeshStandardMaterial({ color: spec.color, roughness: .86, metalness: .04 }));
+    planet.position.set(spec.orbit, 0, 0);
+    orbit.add(planet);
+    if (spec.name === 'Saturn') {
+      const rings = new THREE.Mesh(new THREE.TorusGeometry(spec.radius * 1.55, .075, 8, 100),
+        new THREE.MeshBasicMaterial({ color: 0xe4d0aa, transparent: true, opacity: .68 }));
+      rings.rotation.x = Math.PI / 2.35;
+      planet.add(rings);
+    }
+    if (spec.name === 'Jupiter') {
+      const band = new THREE.Mesh(new THREE.TorusGeometry(spec.radius * .91, .055, 6, 80),
+        new THREE.MeshBasicMaterial({ color: 0x80634f, transparent: true, opacity: .38 }));
+      band.rotation.x = Math.PI / 2;
+      planet.add(band);
+    }
+    solarBodies.push({ orbit, planet, speed: spec.speed });
+  });
+
   // Deep-space star field distributed along the entire camera route.
   const starCount = innerWidth < 768 ? 900 : 1700;
   const starPositions = new Float32Array(starCount * 3);
@@ -171,6 +228,11 @@
     projectGate.rotation.z += reduced ? 0 : .00025;
     githubPlanet.rotation.y += reduced ? 0 : .0008;
     journeyCore.rotation.y += reduced ? 0 : .0007;
+    if (!reduced) solarBodies.forEach(body => {
+      body.orbit.rotation.y += body.speed;
+      body.planet.rotation.y += body.speed * 1.8;
+    });
+    sun.rotation.y += reduced ? 0 : .00025;
     renderer.render(scene, camera);
     updateHud();
   }
