@@ -23,3 +23,42 @@
 .cyber-shot figcaption strong{font:500 15px 'Space Grotesk',sans-serif}
 @media(max-width:760px){.hero-cyber-stage__image{object-position:58% center;opacity:.42}.hero-cyber-stage__orb{width:70vw;right:-12%;top:17%}.hero-cyber-stage__copy{right:6vw;top:23%;max-width:78vw}.hero-cyber-stage__readout{right:6vw;bottom:12%;font-size:9px}.cyber-gallery__grid{grid-template-columns:1fr 1fr;gap:10px}.cyber-shot,.cyber-shot img{min-height:165px}.cyber-shot--wide{grid-column:span 2}}
 @media(prefers-reduced-motion:reduce){.cyber-shot img{transition:none}}
+
+
+/* Final polish: compact iOS-inspired liquid-glass navigation and a unified cyber backdrop. */
+html,body{background:#05080d!important}
+body{position:relative;isolation:isolate}
+body:before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;background:linear-gradient(90deg,rgba(3,6,11,.88),rgba(3,6,11,.63) 52%,rgba(3,6,11,.76)),url("https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=2400&q=88") center/cover no-repeat;opacity:.58}
+body:after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 78% 25%,rgba(0,145,255,.12),transparent 42%),radial-gradient(ellipse at 15% 70%,rgba(0,80,150,.1),transparent 45%)}
+.hero{background:transparent!important}
+.hero:before,.hero:after{content:none!important;display:none!important}
+.hero-cyber-stage{background:transparent!important}
+.hero-cyber-stage__image{opacity:.38!important;filter:saturate(.82) contrast(1.12)!important}
+.hero-cyber-stage:after{background:linear-gradient(90deg,rgba(3,6,11,.74),rgba(3,6,11,.22) 55%,rgba(3,6,11,.48)),linear-gradient(0deg,rgba(3,6,11,.58),transparent 52%,rgba(3,6,11,.22))!important}
+.nav.glass-nav{
+ top:12px!important;min-height:48px!important;height:48px!important;width:max-content!important;max-width:calc(100% - 28px)!important;
+ padding:5px 7px 5px 15px!important;gap:12px!important;border-radius:999px!important;
+ background:rgba(22,27,35,.42)!important;border:1px solid rgba(255,255,255,.19)!important;
+ box-shadow:0 8px 32px rgba(0,0,0,.24),inset 0 1px rgba(255,255,255,.22),inset 0 -1px rgba(255,255,255,.04)!important;
+ backdrop-filter:blur(34px) saturate(190%)!important;-webkit-backdrop-filter:blur(34px) saturate(190%)!important;
+ transition:background .25s ease,box-shadow .25s ease,transform .25s ease!important
+}
+.nav.glass-nav:hover{background:rgba(28,35,46,.56)!important;box-shadow:0 12px 42px rgba(0,0,0,.3),inset 0 1px rgba(255,255,255,.26)!important}
+.glass-nav .nav__brand{font-size:12px!important;line-height:1.1!important;gap:1px!important}
+.glass-nav .nav__brand small{font-size:6px!important;letter-spacing:.12em!important}
+.glass-nav .nav__links{gap:3px!important}
+.glass-nav .nav__links a{padding:7px 11px!important;font-size:10px!important;border-radius:999px!important;background:transparent!important;box-shadow:none!important}
+.glass-nav .nav__links a:hover,.glass-nav .nav__links a.active{background:rgba(255,255,255,.13)!important;box-shadow:inset 0 1px rgba(255,255,255,.17)!important}
+.glass-nav .nav__right{gap:6px!important}
+.glass-nav .theme-toggle{width:30px!important;height:30px!important;border-radius:50%!important;background:rgba(255,255,255,.09)!important}
+.glass-nav .nav-talk{padding:8px 12px!important;gap:8px!important;font-size:10px!important;border-radius:999px!important;background:rgba(255,255,255,.1)!important;border-color:rgba(255,255,255,.16)!important}
+@media(max-width:850px){
+ .nav.glass-nav{width:calc(100% - 24px)!important;max-width:520px!important;justify-content:space-between!important}
+ .glass-nav .nav__links{display:none!important}
+ .glass-nav .nav__toggle{display:grid!important;place-items:center!important;width:32px!important;height:32px!important;border-radius:50%!important;border:1px solid rgba(255,255,255,.15)!important;background:rgba(255,255,255,.1)!important;color:white!important}
+ .glass-nav.menu-open{height:auto!important;min-height:48px!important;align-items:flex-start!important;flex-wrap:wrap!important;border-radius:22px!important}
+ .glass-nav.menu-open .nav__links{order:3!important;display:flex!important;flex:1 0 100%!important;flex-wrap:wrap!important;justify-content:center!important;padding:7px 2px 4px!important}
+ .glass-nav.menu-open .nav__links a{padding:9px 12px!important}
+ .glass-nav .nav-talk{display:none!important}
+}
+@media(max-width:420px){.nav.glass-nav{top:8px!important}.glass-nav .nav__brand{font-size:11px!important}.glass-nav .nav__brand small{font-size:5px!important}}
