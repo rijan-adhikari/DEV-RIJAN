@@ -19,7 +19,19 @@ async function refreshVercel(){
  if(d.partialErrors?.length)state.title=d.partialErrors.join(' | ');
  }catch(e){state.textContent='OFFLINE';$('vercel-updated').textContent=e.message;}
 }
-async function refresh(){const button=$('refresh');button?.classList.add('busy');try{const data=await api('/api/admin/messages');messages=data.messages||[];const count=s=>messages.filter(m=>m.status===s).length;$('new-count').textContent=count('new');$('total-count').textContent=messages.length;$('unread-count').textContent=count('new');$('read-count').textContent=count('read');$('archived-count').textContent=count('archived');$('inbox-total').textContent=messages.length+' RECORDS';render('recent-messages',messages.slice(0,4));render('message-list',filtered());}catch(e){alert(e.message);}finally{button?.classList.remove('busy');}}
+async function refreshIntent(){
+ const node=$('intent-events');if(!node)return;
+ try{
+  const data=await api('/api/admin/intent');
+  const events=data.events||[];
+  node.innerHTML=events.length?events.map(item=>{
+   const label=item.event_name==='cv_download'?'CV download':item.event_name==='meeting_request'?'Meeting request':'Contact enquiry';
+   const location=[item.city,item.region_code].filter(Boolean).join(' · ')||'Location unavailable';
+   return '<div class="rowline"><span><b>'+esc(label)+'</b><small>'+esc(location)+' · '+esc(fmtDate(item.created_at))+'</small></span><span class="module-state">HIGH INTENT</span></div>';
+  }).join(''):'<p class="muted">No qualifying actions recorded yet.</p>';
+ }catch(error){node.innerHTML='<p class="muted">'+esc(error.message)+'</p>';}
+}
+async function refresh(){const button=$('refresh');button?.classList.add('busy');try{const data=await api('/api/admin/messages');messages=data.messages||[];const count=s=>messages.filter(m=>m.status===s).length;$('new-count').textContent=count('new');$('total-count').textContent=messages.length;$('unread-count').textContent=count('new');$('read-count').textContent=count('read');$('archived-count').textContent=count('archived');$('inbox-total').textContent=messages.length+' RECORDS';render('recent-messages',messages.slice(0,4));render('message-list',filtered());refreshIntent();}catch(e){alert(e.message);}finally{button?.classList.remove('busy');}}
 $('login-form').addEventListener('submit',async e=>{e.preventDefault();$('login-error').textContent='';try{await api('/api/admin/login',{method:'POST',body:JSON.stringify({password:$('password').value})});$('password').value='';showApp(true);await refresh();refreshVercel();}catch(e){$('login-error').textContent=e.message;}});
 $('logout').addEventListener('click',async()=>{try{await api('/api/admin/logout',{method:'POST',body:'{}'});showApp(false);}catch(e){alert(e.message);}});
 $('refresh').addEventListener('click',()=>{refresh();refreshVercel();});$('message-filter').addEventListener('change',()=>render('message-list',filtered()));$('message-search').addEventListener('input',()=>render('message-list',filtered()));
