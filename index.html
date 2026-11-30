@@ -103,6 +103,7 @@
 <link rel="stylesheet" href="css/contact-form.css" />
 <link rel="stylesheet" href="css/composition.css" />
 <link rel="stylesheet" href="css/mobile-readability.css" />
+<link rel="stylesheet" href="css/porsche-glass.css" />
   <!-- Vercel Web Analytics: anonymous page-view reporting -->
   <script>
     window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
@@ -164,6 +165,17 @@
 
   <!-- ================= HERO ================= -->
   <section class="section hero" id="hero">
+    <div class="hero-car-stage" aria-hidden="true">
+      <img class="hero-car-stage__image" src="https://images.ctfassets.net/s699s7kh1jys/252RSF4efvadqYtH1MF8BJ/e56224f0573ec1ec0d6bdf8003c8b2ed/Porche_911_GT3_RS_parked_on_racetrack_wallpaper_desktop_1.jpg?w=2200&fm=webp&q=88" alt="" fetchpriority="high" decoding="async">
+      <span class="hero-car-stage__scan"></span>
+      <div class="hero-car-hud">
+        <span>VEHICLE <strong>992 / GT3 RS</strong></span>
+        <span>ENGINE <strong>4.0L FLAT-SIX</strong></span>
+        <span>OUTPUT <strong>518 HP</strong></span>
+        <span>AERO <em>ACTIVE / DRS</em></span>
+      </div>
+      <div class="hero-car-copy"><span>PORSCHE MOTORSPORT DNA</span><strong>911 GT3 RS</strong><span>ENGINEERED TO PERFORM // 992 GENERATION</span></div>
+    </div>
     <div class="wrap hero__inner">
       <div>
         <div class="hero__kicker"><span>SYSTEM STATUS: BUILDING</span></div>
@@ -224,23 +236,28 @@
 
   <!-- ================= ABOUT ================= -->
   <section class="section" id="about">
-    <div class="section-visual section-visual--about" aria-hidden="true"><img src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=1400&q=85" alt="" loading="lazy" /></div>
     <div class="wrap">
       <div class="section__head reveal">
         <span class="eyebrow">01 · About</span>
-        <h2 class="section-title">The work behind the interface.</h2>
+        <h2 class="section-title">The person behind the projects.</h2>
       </div>
-      <div class="about__grid">
-        <div class="about__side about__side--primary reveal">
-          <div class="panel about-focus">
-            <span class="eyebrow">Operating focus</span>
-            <h3>Curiosity into capability.</h3>
-            <p>Every experiment is part of a wider system: learn the fundamentals, build useful things, then understand how to protect them.</p>
-            <div id="focus-list"></div>
-          </div>
-          <div class="trait-list" id="trait-list"></div>
+      <div class="about-profile reveal">
+        <div class="about-profile__portrait">
+          <img src="public/images/profile/rijan-profile.webp" alt="Portrait of Rijan Adhikari" loading="lazy" decoding="async">
+          <span class="about-profile__portrait-label">PROFILE IMAGE // AWAITING YOUR PHOTO</span>
         </div>
-        <div class="about__text reveal" id="about-paragraphs"></div>
+        <div class="about-profile__details">
+          <span class="about-profile__eyebrow">IDENTITY / 001</span>
+          <h3 class="about-profile__name">Rijan Adhikari</h3>
+          <p class="about-profile__role">Software Developer &amp; Cybersecurity Enthusiast</p>
+          <div class="about-profile__facts">
+            <div class="about-profile__fact"><span>Based in</span><strong>Nepal</strong></div>
+            <div class="about-profile__fact"><span>Education</span><strong>+2 Management</strong></div>
+            <div class="about-profile__fact"><span>Building with</span><strong>Web · Backend · Systems</strong></div>
+            <div class="about-profile__fact"><span>Exploring</span><strong>Cybersecurity · Linux · AI</strong></div>
+          </div>
+          <div class="about-profile__bio" id="about-paragraphs"></div>
+        </div>
       </div>
     </div>
   </section>
@@ -507,6 +524,7 @@
 <script src="js/scene-scroll.js"></script>
 <script src="js/three-scene.js"></script>
 <script src="js/cinematic-world.js"></script>
+<script src="js/porsche-parallax.js"></script>
 <script src="js/code-streams.js"></script>
 <script src="js/constellation.js"></script>
 <script src="js/projects.js"></script>
