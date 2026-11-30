@@ -138,3 +138,19 @@ main.main > .section:not(.hero) .wrap{position:relative;z-index:1}
  #hero .hero__avatar-frame{flex-basis:132px;width:132px;height:132px}
  #hero .hero__title{font-size:clamp(3.2rem,6.4vw,6.8rem)!important}
 }
+
+
+/* Hard-disable any orphaned Matrix/cinematic canvas or code-rain layer. */
+#cinematic-world,.cinematic-world__readout,[data-code-rain],.code-rain,.matrix-rain,
+canvas#matrix-canvas,canvas.matrix-canvas{
+  display:none!important;
+  visibility:hidden!important;
+  opacity:0!important;
+  pointer-events:none!important;
+}
+body::before{
+  background:linear-gradient(90deg,rgba(3,6,11,.78),rgba(3,6,11,.55) 52%,rgba(3,6,11,.72)),
+    url("https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=2400&q=88") center/cover no-repeat!important;
+}
+#hero{overflow:hidden}
+#hero .hero-cyber-stage{display:block!important;visibility:visible!important}
