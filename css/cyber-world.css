@@ -1,0 +1,25 @@
+/* Cyber-world visual layer: replaces the automotive scene with a restrained security-operations environment. */
+.hero-cyber-stage{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none;background:#05070b}
+.hero-cyber-stage__image{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 42%;opacity:.58;filter:saturate(.78) contrast(1.12);transform:scale(1.06);will-change:transform}
+.hero-cyber-stage:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(3,5,10,.88) 0%,rgba(3,5,10,.54) 48%,rgba(3,5,10,.2) 100%),linear-gradient(0deg,#05070b 0%,transparent 46%,rgba(3,5,10,.25) 100%)}
+.hero-cyber-stage__grid{position:absolute;inset:0;z-index:1;opacity:.16;background-image:linear-gradient(rgba(105,155,190,.22) 1px,transparent 1px),linear-gradient(90deg,rgba(105,155,190,.22) 1px,transparent 1px);background-size:68px 68px;mask-image:linear-gradient(90deg,transparent,#000 35%,#000 80%,transparent)}
+.hero-cyber-stage__readout{position:absolute;z-index:2;right:6vw;bottom:13%;display:grid;gap:10px;text-align:right;color:rgba(220,235,245,.76);font:10px/1.5 'JetBrains Mono',monospace;letter-spacing:.16em}
+.hero-cyber-stage__readout strong{color:#f1f5f9;font-weight:500}
+.hero-cyber-stage__orb{position:absolute;z-index:1;width:min(36vw,470px);aspect-ratio:1;border:1px solid rgba(125,190,220,.23);border-radius:50%;right:13%;top:17%;box-shadow:0 0 90px rgba(30,125,180,.13),inset 0 0 80px rgba(40,120,180,.1)}
+.hero-cyber-stage__orb:before,.hero-cyber-stage__orb:after{content:"";position:absolute;inset:9%;border:1px solid rgba(130,190,220,.18);border-radius:50%;transform:rotateX(68deg) rotate(24deg)}
+.hero-cyber-stage__orb:after{inset:20%;transform:rotateY(68deg) rotate(-28deg)}
+.hero-cyber-stage__copy{position:absolute;z-index:2;right:7vw;top:28%;max-width:430px;text-align:right;color:#eaf2f8;text-shadow:0 2px 30px #000}
+.hero-cyber-stage__copy span{display:block;font:10px 'JetBrains Mono',monospace;letter-spacing:.22em;color:#8ebbd0}
+.hero-cyber-stage__copy strong{display:block;margin:12px 0;font:600 clamp(24px,4vw,52px)/1 'Space Grotesk',sans-serif;letter-spacing:.04em}
+.cyber-gallery .section-lede{max-width:620px}
+.cyber-gallery__grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.cyber-shot{position:relative;min-height:220px;overflow:hidden;border:1px solid rgba(170,205,225,.16);border-radius:18px;background:rgba(10,17,25,.38);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+.cyber-shot--wide{grid-column:span 2}
+.cyber-shot img{display:block;width:100%;height:100%;min-height:220px;object-fit:cover;opacity:.76;filter:saturate(.75) contrast(1.08);transition:transform .8s cubic-bezier(.2,.7,.2,1),opacity .5s}
+.cyber-shot:hover img{transform:scale(1.045);opacity:.96}
+.cyber-shot:after{content:"";position:absolute;inset:25% 0 0;background:linear-gradient(transparent,rgba(3,7,12,.9));pointer-events:none}
+.cyber-shot figcaption{position:absolute;z-index:1;left:20px;right:20px;bottom:18px;display:grid;gap:6px;color:#edf5fa}
+.cyber-shot figcaption span{font:10px 'JetBrains Mono',monospace;letter-spacing:.16em;color:#9ab9c9}
+.cyber-shot figcaption strong{font:500 15px 'Space Grotesk',sans-serif}
+@media(max-width:760px){.hero-cyber-stage__image{object-position:58% center;opacity:.42}.hero-cyber-stage__orb{width:70vw;right:-12%;top:17%}.hero-cyber-stage__copy{right:6vw;top:23%;max-width:78vw}.hero-cyber-stage__readout{right:6vw;bottom:12%;font-size:9px}.cyber-gallery__grid{grid-template-columns:1fr 1fr;gap:10px}.cyber-shot,.cyber-shot img{min-height:165px}.cyber-shot--wide{grid-column:span 2}}
+@media(prefers-reduced-motion:reduce){.cyber-shot img{transition:none}}
