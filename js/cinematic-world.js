@@ -36,7 +36,8 @@
   const resize=()=>{renderer.setSize(innerWidth,innerHeight,false);camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();update();};
   const tick=()=>{frame=0;if(!active||document.hidden)return;scrollY=window.scrollY;update();planet.rotation.y+=.0007;moon.rotation.y+=.001;if(world.visible)renderer.render(scene,camera);frame=requestAnimationFrame(tick);};
   const wake=()=>{if(!frame&&active&&!document.hidden)frame=requestAnimationFrame(tick);};
-  const observer=new IntersectionObserver(entries=>{active=entries.some(e=>e.isIntersecting);if(active)wake();else if(frame){cancelAnimationFrame(frame);frame=0;}});
+  const visibility=new Map([[hero,false],[about,false]]);
+  const observer=new IntersectionObserver(entries=>{entries.forEach(e=>visibility.set(e.target,e.isIntersecting));active=[...visibility.values()].some(Boolean);if(active)wake();else if(frame){cancelAnimationFrame(frame);frame=0;}});
   observer.observe(hero);observer.observe(about);addEventListener('scroll',wake,{passive:true});addEventListener('resize',resize,{passive:true});document.addEventListener('visibilitychange',wake);
   resize();wake();addEventListener('pagehide',()=>{observer.disconnect();renderer.dispose();texture.dispose();starGeo.dispose();});
 })();
