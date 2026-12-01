@@ -1,112 +1,86 @@
 (() => {
   const sections = [...document.querySelectorAll('.section')];
-  if (!sections.length) return;
-  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let targetScroll = scrollY;
-  let currentScroll = targetScroll;
-  let frame = 0;
-  let autoScrolling = false;
+  const hero = document.getElementById('hero');
+  const source = hero?.querySelector('img.hero__avatar');
+  const navPortrait = document.querySelector('.nav__portrait');
+  const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  const measure = () => {
-    const sectionProgress = sections.map(section => {
+  let raf = 0;
+  let heroStart = null;
+  let heroSize = 0;
+
+  // One passive scroll listener and one shared animation frame for all scroll effects.
+  const update = () => {
+    raf = 0;
+    const y = window.scrollY;
+    const maxScroll = Math.max(1, document.documentElement.scrollHeight - innerHeight);
+    document.documentElement.style.setProperty('--page-progress', String(y / maxScroll));
+
+    // Keep section effects in sync with the browser's native scroll position;
+    // do not interpolate scrollY (that creates input lag and adds no visual smoothness).
+    for (const section of sections) {
       const rect = section.getBoundingClientRect();
-      const center = rect.top + (targetScroll - currentScroll) + rect.height / 2;
-      const distance = (center - innerHeight / 2) / (innerHeight + rect.height);
-      return { section, progress: Math.max(-1, Math.min(1, distance)) };
-    });
-    sectionProgress.forEach(({ section, progress }) => {
+      const distance = (rect.top + rect.height * .5 - innerHeight * .5) / (innerHeight + rect.height);
+      const progress = Math.max(-1, Math.min(1, distance));
       section.style.setProperty('--scene-progress', progress.toFixed(3));
       section.classList.toggle('section--near', Math.abs(progress) < .58);
-    });
-    document.documentElement.style.setProperty('--page-progress', `${currentScroll / Math.max(1, document.documentElement.scrollHeight - innerHeight)}`);
-  };
-
-  const tick = () => {
-    currentScroll += (targetScroll - currentScroll) * .1;
-    measure();
-    if (Math.abs(targetScroll - currentScroll) > .15) {
-      frame = requestAnimationFrame(tick);
-    } else {
-      currentScroll = targetScroll;
-      measure();
-      frame = 0;
     }
-  };
 
-  const requestMeasure = () => {
-    targetScroll = scrollY;
-    if (reduced || autoScrolling) {
-      currentScroll = targetScroll;
-      measure();
-      return;
+    if (!source || !navPortrait || reduceMotion) return;
+    if (heroStart === null) {
+      const rect = source.getBoundingClientRect();
+      heroStart = rect.top + y;
+      heroSize = rect.width;
     }
-    if (!frame) frame = requestAnimationFrame(tick);
+
+    const navRect = navPortrait.getBoundingClientRect();
+    const range = Math.max(1, hero.offsetHeight * .9);
+    const p = Math.max(0, Math.min(1, y / range));
+    const eased = p * p * (3 - 2 * p);
+    const size = heroSize + (navRect.width - heroSize) * eased;
+    const x0 = source.getBoundingClientRect().left;
+    const y0 = heroStart - y;
+    const x = x0 + (navRect.left - x0) * eased;
+    const top = y0 + (navRect.top - y0) * eased;
+    const scale = size / Math.max(1, heroSize);
+    const fade = Math.max(0, Math.min(1, (p - .68) / .32));
+
+    // Animate compositor-friendly transform/opacity only; avoid animating width/height.
+    flight.style.transform = 'translate3d(' + x + 'px,' + top + 'px,0) scale(' + scale + ')';
+    flight.style.opacity = String(1 - fade);
+    source.style.opacity = String(1 - Math.min(1, p / .78));
+    navPortrait.style.opacity = String(Math.max(0, Math.min(1, (p - .78) / .18)));
   };
 
-  const startAutoScroll = () => {
-    autoScrolling = true;
-    targetScroll = currentScroll = scrollY;
-    if (frame) cancelAnimationFrame(frame);
-    frame = 0;
-    measure();
-  };
-
-  const stopAutoScroll = () => {
-    autoScrolling = false;
-    targetScroll = currentScroll = scrollY;
-    if (frame) cancelAnimationFrame(frame);
-    frame = 0;
-    measure();
-  };
-
-  addEventListener('scroll', requestMeasure, { passive: true });
-  addEventListener('resize', requestMeasure, { passive: true });
-  addEventListener('autoscrollstart', startAutoScroll);
-  addEventListener('autoscrollstop', stopAutoScroll);
-  requestMeasure();
-})();
-
-
-/* Scroll-linked shared-element portrait transition into the navigation bar. */
-(() => {
-  const init = () => {
-    const hero = document.getElementById('hero');
-    const source = hero?.querySelector('img.hero__avatar');
-    const target = document.querySelector('.nav__portrait');
-    if (!hero || !source || !target || matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      if (target) target.style.opacity = '1';
-      return;
-    }
-    const flight = source.cloneNode(false);
+  let flight = null;
+  if (source && navPortrait && !reduceMotion) {
+    flight = source.cloneNode(false);
     flight.removeAttribute('id');
     flight.className = 'scroll-portrait-flight';
     flight.alt = '';
+    flight.style.width = heroSize ? heroSize + 'px' : '';
+    flight.style.height = heroSize ? heroSize + 'px' : '';
+    flight.style.transformOrigin = 'top left';
     document.body.appendChild(flight);
+    const rect = source.getBoundingClientRect();
+    heroStart = rect.top + window.scrollY;
+    heroSize = rect.width;
+    flight.style.width = heroSize + 'px';
+    flight.style.height = heroSize + 'px';
     source.style.opacity = '0';
-    let scheduled = false;
-    const update = () => {
-      scheduled = false;
-      const start = source.getBoundingClientRect();
-      const end = target.getBoundingClientRect();
-      const range = Math.max(1, hero.offsetHeight * 0.82);
-      const progress = Math.max(0, Math.min(1, scrollY / range));
-      const eased = progress * progress * (3 - 2 * progress);
-      const size = start.width + (end.width - start.width) * eased;
-      const x = start.left + (end.left - start.left) * eased + (start.width - size) / 2;
-      const y = start.top + (end.top - start.top) * eased + (start.height - size) / 2;
-      flight.style.width = size + 'px';
-      flight.style.height = size + 'px';
-      flight.style.transform = 'translate3d(' + x + 'px,' + y + 'px,0)';
-      flight.style.opacity = String(1 - Math.max(0, (progress - .88) / .12));
-      target.style.opacity = String(Math.max(0, Math.min(1, (progress - .82) / .18)));
-    };
-    const request = () => {
-      if (!scheduled) { scheduled = true; requestAnimationFrame(update); }
-    };
-    addEventListener('scroll', request, { passive:true });
-    addEventListener('resize', request, { passive:true });
-    request();
+  } else if (navPortrait) {
+    navPortrait.style.opacity = '1';
+  }
+
+  const request = () => {
+    if (!raf) raf = requestAnimationFrame(update);
   };
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init, { once:true });
-  else init();
+  addEventListener('scroll', request, { passive: true });
+  addEventListener('resize', () => {
+    heroStart = null;
+    request();
+  }, { passive: true });
+  addEventListener('autoscrollstart', request);
+  addEventListener('autoscrollstop', request);
+  request();
 })();
