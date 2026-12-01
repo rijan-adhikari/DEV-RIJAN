@@ -67,6 +67,8 @@
     heroSize = rect.width;
     flight.style.width = heroSize + 'px';
     flight.style.height = heroSize + 'px';
+    flight.style.transform = 'translate3d(' + rect.left + 'px,' + rect.top + 'px,0) scale(1)';
+    flight.style.opacity = '1';
     source.style.opacity = '0';
   } else if (navPortrait) {
     navPortrait.style.opacity = '1';
