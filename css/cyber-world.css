@@ -255,3 +255,30 @@ body::before{
  #hero .hero__title{font-size:clamp(2.5rem,11vw,4rem)!important}
 }
 @media(prefers-reduced-motion:reduce){.scroll-portrait-flight{display:none!important}.nav__portrait{opacity:1!important}}
+
+
+/* High-refresh scroll performance: native scrolling, compositor-only portrait movement. */
+html{scroll-behavior:smooth; scroll-padding-top:76px}
+body{overscroll-behavior-y:none}
+.scroll-portrait-flight{
+  position:fixed!important;left:0;top:0;z-index:10000!important;
+  width:320px;height:320px;max-width:none!important;
+  object-fit:cover!important;object-position:52% 22%!important;
+  border-radius:50%;pointer-events:none;will-change:transform,opacity;
+  backface-visibility:hidden;transform-origin:top left;
+}
+#hero .hero__avatar-frame{overflow:hidden!important;contain:paint}
+#hero img.hero__avatar{
+  object-fit:cover!important;
+  object-position:52% 18%!important;
+  transform:scale(1.48)!important;
+  transform-origin:52% 18%!important;
+  backface-visibility:hidden;
+}
+.nav__portrait{object-position:52% 18%!important;will-change:opacity}
+.section{scroll-margin-top:76px}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ .scroll-portrait-flight{display:none!important}
+ .nav__portrait{opacity:1!important}
+}
