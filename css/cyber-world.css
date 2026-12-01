@@ -453,3 +453,147 @@ body{overscroll-behavior-y:none}
     width:auto!important;z-index:1!important;opacity:.24!important;
   }
 }
+
+
+/* Final compact hero composition: one portrait, on the right, with no photographic backdrop. */
+body::before{
+  background:
+    radial-gradient(ellipse at 76% 48%,rgba(12,75,105,.22),transparent 38%),
+    linear-gradient(115deg,#05080d 0%,#080e15 58%,#05080d 100%)!important;
+}
+#hero.hero--three-column{
+  display:flex!important;
+  align-items:stretch!important;
+  min-height:100svh!important;
+  height:100svh!important;
+  overflow:hidden!important;
+  background:transparent!important;
+}
+#hero .hero-cyber-stage{
+  background:
+    radial-gradient(ellipse at 76% 48%,rgba(12,75,105,.16),transparent 40%),
+    linear-gradient(115deg,#05080d 0%,#080e15 58%,#05080d 100%)!important;
+}
+#hero .hero-cyber-stage__image{display:none!important}
+#hero .hero-cyber-stage:after{
+  background:linear-gradient(90deg,rgba(3,6,11,.12),rgba(3,6,11,.04) 58%,rgba(3,6,11,.18))!important;
+}
+#hero .hero-cyber-stage__grid{opacity:.11!important}
+#hero .hero-cyber-stage__orb{right:10%!important;top:18%!important;opacity:.45}
+#hero.hero--three-column .hero-layout{
+  width:min(1360px,100%)!important;
+  height:100svh!important;
+  min-height:100svh!important;
+  box-sizing:border-box!important;
+  display:grid!important;
+  grid-template-columns:minmax(0,1.08fr) minmax(300px,.92fr)!important;
+  align-items:center!important;
+  justify-content:stretch!important;
+  gap:clamp(28px,5vw,76px)!important;
+  padding:clamp(88px,12vh,116px) clamp(24px,5vw,76px) clamp(54px,8vh,78px)!important;
+  text-align:left!important;
+}
+#hero.hero--three-column .hero-layout>.hero-copy{
+  grid-column:1!important;grid-row:1!important;
+  width:100%!important;max-width:620px!important;
+  align-self:center!important;justify-self:start!important;
+  display:flex!important;flex-direction:column!important;
+  align-items:flex-start!important;text-align:left!important;
+  z-index:5!important;
+}
+#hero.hero--three-column .hero-copy .hero__kicker{margin-bottom:clamp(12px,2vh,22px)!important}
+#hero.hero--three-column .hero-copy .hero__title{
+  width:100%!important;font-size:clamp(2.8rem,5.2vw,5.4rem)!important;
+  line-height:.98!important;margin:0 0 14px!important;text-align:left!important;
+}
+#hero.hero--three-column .hero-copy .hero__role{
+  width:100%!important;max-width:540px!important;
+  font-size:clamp(1rem,1.45vw,1.25rem)!important;
+  line-height:1.4!important;margin:0 0 12px!important;text-align:left!important;
+}
+#hero.hero--three-column .hero-copy .hero__statement{
+  width:100%!important;max-width:540px!important;
+  font-size:clamp(.9rem,1.05vw,1rem)!important;
+  line-height:1.65!important;margin:0 0 22px!important;text-align:left!important;
+}
+#hero.hero--three-column .hero-copy .hero__cta{
+  width:100%!important;max-width:540px!important;
+  display:flex!important;justify-content:flex-start!important;
+  gap:9px!important;flex-wrap:wrap!important;
+}
+#hero.hero--three-column .hero-copy .hero__cta .btn{
+  min-height:40px!important;padding:10px 14px!important;font-size:11px!important;
+}
+#hero.hero--three-column .hero-layout>.hero-portrait-column{
+  grid-column:2!important;grid-row:1!important;
+  width:100%!important;min-width:0!important;
+  justify-self:center!important;align-self:center!important;
+  display:flex!important;flex-direction:column!important;
+  align-items:center!important;justify-content:center!important;
+  z-index:4!important;
+}
+#hero.hero--three-column .hero-portrait-halo{
+  width:min(36vw,430px)!important;
+  opacity:.72!important;
+}
+#hero.hero--three-column .hero-portrait-column .hero__avatar-frame{
+  width:clamp(230px,27vw,350px)!important;
+  height:clamp(300px,49vh,430px)!important;
+  min-width:0!important;flex:none!important;
+  border-radius:180px 180px 24px 24px!important;
+}
+#hero.hero--three-column .hero-layout>.hero-watermarks{
+  position:absolute!important;right:1.5%!important;top:50%!important;
+  width:auto!important;transform:translateY(-50%)!important;
+  grid-column:auto!important;grid-row:auto!important;
+  z-index:1!important;opacity:.23!important;
+  pointer-events:none!important;
+}
+#hero.hero--three-column .hero-watermark--main{font-size:clamp(4rem,9vw,8rem)!important}
+#hero.hero--three-column .hero-watermark--sub{font-size:clamp(2.2rem,4.5vw,4.2rem)!important}
+#hero.hero--three-column .hero-watermark-meta,
+#hero.hero--three-column .hero-copyright{font-size:8px!important}
+@media(max-width:1050px) and (min-width:701px){
+  #hero.hero--three-column .hero-layout{
+    grid-template-columns:minmax(0,1fr) minmax(250px,.82fr)!important;
+    gap:24px!important;padding-left:28px!important;padding-right:28px!important;
+  }
+  #hero.hero--three-column .hero-layout>.hero-portrait-column{grid-column:2!important}
+  #hero.hero--three-column .hero-portrait-column .hero__avatar-frame{
+    width:clamp(220px,30vw,300px)!important;height:clamp(290px,43vh,380px)!important;
+  }
+}
+@media(max-width:700px){
+  #hero.hero--three-column{
+    height:auto!important;min-height:100svh!important;overflow:hidden!important;
+  }
+  #hero.hero--three-column .hero-layout{
+    height:auto!important;min-height:100svh!important;
+    display:flex!important;flex-direction:column!important;
+    align-items:stretch!important;justify-content:center!important;
+    gap:20px!important;padding:100px 22px 64px!important;
+  }
+  #hero.hero--three-column .hero-layout>.hero-portrait-column{
+    order:1!important;align-self:center!important;width:auto!important;
+  }
+  #hero.hero--three-column .hero-portrait-column .hero__avatar-frame{
+    width:clamp(180px,48vw,240px)!important;
+    height:clamp(235px,62vw,300px)!important;
+  }
+  #hero.hero--three-column .hero-portrait-halo{width:75vw!important}
+  #hero.hero--three-column .hero-layout>.hero-copy{
+    order:2!important;width:100%!important;max-width:100%!important;
+    align-items:flex-start!important;
+  }
+  #hero.hero--three-column .hero-copy .hero__title{font-size:clamp(2.5rem,11vw,3.8rem)!important}
+  #hero.hero--three-column .hero-copy .hero__statement{font-size:.92rem!important;line-height:1.55!important}
+  #hero.hero--three-column .hero-layout>.hero-watermarks{
+    top:120px!important;right:0!important;opacity:.16!important;
+  }
+  #hero.hero--three-column .hero-watermark-meta,
+  #hero.hero--three-column .hero-copyright{display:none!important}
+  #hero .hero__scroll-cue{bottom:18px!important}
+}
+@media(prefers-reduced-motion:reduce){
+  #hero .hero-portrait-column .hero__avatar-frame{transition:none!important}
+}
