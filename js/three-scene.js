@@ -1,5 +1,5 @@
 (() => {
-	const TC = () => window.ThemeColors ? window.ThemeColors.get() : { aStr: '255, 31, 61', bStr: '168, 85, 247', aHex: '#ff1f3d', bHex: '#a855f7' };
+	const TC = () => window.ThemeColors ? window.ThemeColors.get() : { aStr: '176, 0, 32', bStr: '244, 244, 245', aHex: '#b00020', bHex: '#f4f4f5' };
 	const canvas = document.getElementById('hero-canvas');
 	if (!canvas) return;
 	const startFallback = target => {
@@ -138,19 +138,19 @@
 	const group = new THREE.Group();
 	const core = new THREE.Mesh(
 		new THREE.IcosahedronGeometry(1.1, 2),
-		new THREE.MeshBasicMaterial({ color: 0xff1f3d, wireframe: true, transparent: true, opacity: .72 })
+		new THREE.MeshBasicMaterial({ color: 0xb00020, wireframe: true, transparent: true, opacity: .72 })
 	);
 	const innerCore = new THREE.Mesh(
 		new THREE.IcosahedronGeometry(.72, 1),
-		new THREE.MeshBasicMaterial({ color: 0xa855f7, wireframe: true, transparent: true, opacity: .32 })
+		new THREE.MeshBasicMaterial({ color: 0xf4f4f5, wireframe: true, transparent: true, opacity: .32 })
 	);
 	const ring = new THREE.Mesh(
 		new THREE.TorusGeometry(1.55, .012, 8, 100),
-		new THREE.MeshBasicMaterial({ color: 0xa855f7, transparent: true, opacity: .65 })
+		new THREE.MeshBasicMaterial({ color: 0xf4f4f5, transparent: true, opacity: .65 })
 	);
 	const ringTwo = new THREE.Mesh(
 		new THREE.TorusGeometry(1.9, .008, 8, 100),
-		new THREE.MeshBasicMaterial({ color: 0xff1f3d, transparent: true, opacity: .38 })
+		new THREE.MeshBasicMaterial({ color: 0xb00020, transparent: true, opacity: .38 })
 	);
 	ring.rotation.x = .8;
 	ringTwo.rotation.y = 1.1;
@@ -168,7 +168,7 @@
 	particleGeometry.setAttribute('position', new THREE.BufferAttribute(particlePositions, 3));
 	const particles = new THREE.Points(
 		particleGeometry,
-		new THREE.PointsMaterial({ color: 0xff1f3d, size: .018, transparent: true, opacity: .65 })
+		new THREE.PointsMaterial({ color: 0xb00020, size: .018, transparent: true, opacity: .65 })
 	);
 	scene.add(group, particles);
 

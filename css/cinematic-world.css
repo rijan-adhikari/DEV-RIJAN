@@ -1,0 +1,48 @@
+/* Full-page cinematic 3D world: one camera, one continuous scroll journey. */
+#cinematic-world {
+  position: fixed; inset: 0; z-index: 0; display: block;
+  width: 100%; height: 100%; pointer-events: none;
+  opacity: 1; mix-blend-mode: screen; contain: strict; z-index: 0;
+}
+.cinematic-world__readout {
+  position: fixed; z-index: 2; left: clamp(18px, 4vw, 64px); bottom: clamp(22px, 5vh, 54px);
+  display: grid; gap: 3px; min-width: 220px; padding: 12px 16px;
+  border-left: 2px solid #b00020;
+  background: linear-gradient(90deg, rgba(5,6,8,.76), rgba(5,6,8,.04));
+  color: rgba(244,244,245,.68); font: 9px/1.7 'JetBrains Mono', monospace;
+  letter-spacing: .12em; text-transform: uppercase;
+  opacity: 0; transform: translate3d(-14px,0,0);
+  transition: opacity .45s ease, transform .45s ease; pointer-events: none;
+}
+.cinematic-world__readout span { color: #b00020; }
+.cinematic-world__readout strong { color: #f4f4f5; font-size: 11px; font-weight: 500; }
+.cinematic-world__readout small { color: rgba(244,244,245,.42); font-size: 8px; }
+.cinematic-world__readout.is-visible { opacity: 1; transform: translate3d(0,0,0); }
+main.main, footer.footer { position: relative; z-index: auto; }
+#hero, #about, #skills, #cyber-lab, #projects, #github, #education, #certifications, #journey, #contact { position: relative; }
+@media (max-width: 767px) {
+  #cinematic-world { opacity: .58; }
+  .cinematic-world__readout { left: 12px; bottom: 12px; min-width: 190px; padding: 9px 12px; transform: scale(.94); transform-origin: bottom left; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #cinematic-world { opacity: .52; }
+  .cinematic-world__readout { transition: none; }
+}
+/* Keep the 3D world visible through the hero backdrop without covering its copy. */
+#hero {
+  z-index: 1;
+  background:
+    radial-gradient(ellipse at 78% 48%, rgba(9, 30, 52, .18), transparent 48%),
+    radial-gradient(ellipse at 12% 22%, rgba(176, 0, 32, .11), transparent 40%),
+    linear-gradient(145deg, rgba(3, 4, 7, .76), rgba(3, 4, 7, .54));
+}
+#hero .hero__inner, #hero .hero__scroll-cue { position: relative; z-index: 2; }
+#hero .hero__visual { background: radial-gradient(ellipse at 56% 48%, rgba(7, 28, 48, .16), transparent 68%); }
+#hero .hero__visual #hero-canvas { opacity: .14; }
+#hero .hero__title { text-shadow: 0 4px 30px rgba(0,0,0,.7); }
+#hero .hero__role, #hero .hero__statement { text-shadow: 0 2px 18px rgba(0,0,0,.8); }
+@media (max-width: 767px) {
+  #cinematic-world { opacity: .94; }
+  #hero { background: linear-gradient(145deg, rgba(3,4,7,.82), rgba(3,4,7,.65)); }
+  #hero .hero__visual #hero-canvas { opacity: .08; }
+}

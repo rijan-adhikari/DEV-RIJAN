@@ -1,6 +1,7 @@
 'use strict';
 
 const { getPool } = require('../lib/db');
+const { recordIntent } = require('../lib/intent-analytics');
 
 const attempts = new Map();
 const clean = (value, max) => typeof value === 'string' ? value.trim().slice(0, max) : '';
@@ -37,6 +38,7 @@ module.exports = async function handler(req, res) {
     );
     recent.push(now);
     attempts.set(ip, recent);
+    await recordIntent(db, req, 'contact_submission', '/contact');
 
     if (process.env.RESEND_API_KEY && process.env.RESEND_FROM_EMAIL) {
       try {

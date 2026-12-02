@@ -1,16 +1,16 @@
 :root {
-  --bg: #000000;
-  --bg-elevated: #050205;
-  --surface: #0a0408;
-  --surface-strong: #14060f;
-  --border: rgba(255, 31, 61, .24);
-  --text: #f6eef1;
-  --muted: #b99aa6;
-  --dim: #7a5a67;
-  --accent: #ff1f3d;
-  --accent-2: #a855f7;
-  --accent-rgb: 255, 31, 61;
-  --accent-2-rgb: 168, 85, 247;
+  --bg: #050608;
+  --bg-elevated: #08090c;
+  --surface: #0b0c10;
+  --surface-strong: #111217;
+  --border: rgba(176, 0, 32, .30);
+  --text: #f4f4f5;
+  --muted: #aeb0b8;
+  --dim: #777d89;
+  --accent: #b00020;
+  --accent-2: #f4f4f5;
+  --accent-rgb: 176, 0, 32;
+  --accent-2-rgb: 244, 244, 245;
   --danger: #ff5470;
   --shadow: 0 24px 80px rgba(0, 0, 0, .9), 0 0 40px rgba(var(--accent-rgb), .06);
   --glow: 0 0 18px rgba(var(--accent-rgb), .55);
@@ -18,15 +18,15 @@
   --wrap: 1720px;
   --ease: cubic-bezier(.22, 1, .36, 1);
 }
-/* Violet is the default accent; the toggle switches between violet and red. */
+/* The alternate accent remains within the DEV RIJAN red / white identity. */
 [data-theme="violet"] {
-  --border: rgba(168, 85, 247, .26);
-  --accent: #a855f7;
-  --accent-2: #ff1f3d;
-  --accent-rgb: 168, 85, 247;
-  --accent-2-rgb: 255, 31, 61;
-  --surface: #07040d;
-  --surface-strong: #10061c;
-  --muted: #a99ab9;
-  --dim: #66587a;
+  --border: rgba(255, 31, 61, .30);
+  --accent: #ff1f3d;
+  --accent-2: #f4f4f5;
+  --accent-rgb: 255, 31, 61;
+  --accent-2-rgb: 244, 244, 245;
+  --surface: #0b0c10;
+  --surface-strong: #111217;
+  --muted: #aeb0b8;
+  --dim: #777d89;
 }

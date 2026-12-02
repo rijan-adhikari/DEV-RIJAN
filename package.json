@@ -5,7 +5,7 @@
   "description": "Portfolio served as static assets with Vercel API routes and Neon PostgreSQL contact storage",
   "scripts": {
     "start": "node server.js",
-    "build": "node --check server.js && node --check api/contact.js && node --check api/health.js && node --check api/robots.js && node --check api/sitemap.js && node --check lib/db.js && node --check lib/admin-auth.js && node --check api/admin/login.js && node --check api/admin/logout.js && node --check api/admin/messages.js && node --check api/admin/vercel.js && node --check admin/admin.js"
+    "build": "node --check server.js && node --check js/cinematic-world.js && node --check api/contact.js && node --check api/analytics/intent.js && node --check api/admin/intent.js && node --check lib/intent-analytics.js && node --check api/health.js && node --check api/robots.js && node --check api/sitemap.js && node --check lib/db.js && node --check lib/admin-auth.js && node --check api/admin/login.js && node --check api/admin/logout.js && node --check api/admin/messages.js && node --check api/admin/vercel.js && node --check admin/admin.js"
   },
   "engines": {
     "node": "22.x"

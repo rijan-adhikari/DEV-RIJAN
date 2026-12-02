@@ -1,7 +1,7 @@
 (() => {
   const button = document.getElementById('theme-toggle');
   const root = document.documentElement;
-  const DEFAULT = { a: [255, 31, 61], b: [168, 85, 247] };
+  const DEFAULT = { a: [176, 0, 32], b: [244, 244, 245] };
 
   // Shared helper: canvases / WebGL read the live accent colours from CSS variables.
   const hex = c => '#' + c.map(v => Math.max(0, Math.min(255, v)).toString(16).padStart(2, '0')).join('');
@@ -21,7 +21,7 @@
   const apply = mode => {
     root.dataset.theme = mode;
     if (button) {
-      button.setAttribute('aria-label', mode === 'violet' ? 'Switch accent to red' : 'Switch accent to violet');
+      button.setAttribute('aria-label', mode === 'violet' ? 'Switch to deep blood red' : 'Switch to brighter red');
       button.setAttribute('aria-pressed', String(mode === 'violet'));
     }
     dispatchEvent(new Event('themechange'));
@@ -29,7 +29,7 @@
 
   let saved = null;
   try { saved = localStorage.getItem('site-theme'); } catch (e) {}
-  apply(saved === 'dark' ? 'dark' : 'violet');
+  apply(saved === 'violet' ? 'violet' : 'dark');
 
   button?.addEventListener('click', () => {
     const next = root.dataset.theme === 'violet' ? 'dark' : 'violet';
