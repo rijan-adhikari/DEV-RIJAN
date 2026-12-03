@@ -1,3 +1,4 @@
 User-agent: *
 Allow: /
-Sitemap: https://adhikari-rijan.vercel.app/sitemap.xml
+
+Sitemap: https://dev-rijan.vercel.app/sitemap.xml
