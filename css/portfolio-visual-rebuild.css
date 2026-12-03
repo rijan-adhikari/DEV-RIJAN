@@ -124,3 +124,24 @@ main.main>.section:not(.hero)::after{background:linear-gradient(90deg,rgba(3,6,1
  #hero.hero--three-column .hero__statement{font-size:14px!important}
  #hero.hero--three-column .hero__cta{gap:8px!important}
 }
+
+
+/* Landing viewport spacing: keep the hero content close to the navigation */
+#hero.hero--three-column .hero__inner.hero-layout{
+  grid-template-rows:minmax(460px,calc(100svh - 220px))!important;
+  min-height:100svh!important;
+  padding:84px 0 32px!important;
+  align-content:center!important;
+}
+@media(max-width:1050px){
+ #hero.hero--three-column .hero__inner.hero-layout{
+  grid-template-rows:minmax(480px,calc(100svh - 190px))!important;
+  padding:88px 0 34px!important;
+ }
+}
+@media(max-width:700px){
+ #hero.hero--three-column .hero__inner.hero-layout{
+  padding:88px 0 56px!important;
+  gap:22px!important;
+ }
+}
