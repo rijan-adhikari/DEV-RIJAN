@@ -7,7 +7,7 @@
 var SITE_DATA = {
   identity: {
     name: "Rijan Adhikari",
-    handle: "rijan-adhikari",
+    handle: "RIJAN ADHIKARI",
     title: "Software Developer & Cybersecurity Enthusiast",
     location: "Nepal",
     statement:
