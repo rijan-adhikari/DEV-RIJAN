@@ -2,7 +2,29 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="author" content="Rijan Adhikari">
+  <meta name="description" content="Curriculum vitae of Rijan Adhikari, software developer and cybersecurity enthusiast from Nepal. Explore projects, education, technical skills, and cybersecurity learning.">
+  <meta name="keywords" content="Rijan Adhikari CV, Rijan Adhikari resume, DEV RIJAN, software developer Nepal, cybersecurity enthusiast, web developer, Python, JavaScript, Linux">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="googlebot" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#070b09">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <link rel="canonical" href="https://dev-rijan.vercel.app/cv.html">
+  <link rel="icon" type="image/png" sizes="96x96" href="/public/images/profile/Profile-Favicon.png">
+  <link rel="apple-touch-icon" sizes="96x96" href="/public/images/profile/Profile-Favicon.png">
+  <meta property="og:type" content="profile">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="Rijan Adhikari | CV — DEV RIJAN">
+  <meta property="og:description" content="CV of Rijan Adhikari, software developer and cybersecurity enthusiast from Nepal.">
+  <meta property="og:url" content="https://dev-rijan.vercel.app/cv.html">
+  <meta property="og:site_name" content="DEV RIJAN">
+  <meta property="og:image" content="https://dev-rijan.vercel.app/public/images/gallery/og-cover.jpg">
+  <meta property="og:image:alt" content="DEV RIJAN — Rijan Adhikari portfolio">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Rijan Adhikari | CV — DEV RIJAN">
+  <meta name="twitter:description" content="CV of Rijan Adhikari, software developer and cybersecurity enthusiast from Nepal.">
+  <meta name="twitter:image" content="https://dev-rijan.vercel.app/public/images/gallery/og-cover.jpg">
   <title>Rijan Adhikari | CV</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -39,6 +61,26 @@
     footer { display: flex; justify-content: space-between; margin-top: 2mm; padding-top: 3mm; border-top: 1px solid var(--line); color: var(--muted); font: 7pt "JetBrains Mono", monospace; }
     @media screen { .cv-sheet { box-shadow: 0 20px 70px #000b; } }
     @media print { html, body { width: 210mm; height: 297mm; background: var(--paper); } .cv-sheet { margin: 0; box-shadow: none; } }
+  @media screen and (max-width: 900px) {
+    .cv-sheet { width: 100%; min-height: 100svh; margin: 0; padding: 26px 20px 30px; background-size: 22px 22px; }
+    header { grid-template-columns: minmax(0,1fr); gap: 18px; padding: 26px 0 20px; }
+    .identity { min-width: 0; gap: 14px; }
+    .portrait { flex-basis: 76px; width: 76px; height: 76px; }
+    h1 { font-size: clamp(28px, 8vw, 40px); overflow-wrap: anywhere; }
+    .role { font-size: 14px; line-height: 1.4; }
+    .contact { text-align: left; font-size: 12px; overflow-wrap: anywhere; }
+    .columns { grid-template-columns: minmax(0,1fr); gap: 10px; }
+    section { margin-bottom: 22px; }
+    p { font-size: 13px; line-height: 1.6; }
+    .entry-head { flex-wrap: wrap; }
+    footer { flex-wrap: wrap; gap: 8px 18px; }
+  }
+  @media screen and (max-width: 380px) {
+    .cv-sheet { padding: 20px 14px 24px; }
+    .topline { flex-wrap: wrap; gap: 6px 12px; font-size: 8px; }
+    .identity { align-items: flex-start; }
+    .portrait { flex-basis: 64px; width: 64px; height: 64px; }
+  }
   </style>
   <!-- Vercel Web Analytics: anonymous page-view reporting -->
   <script>
