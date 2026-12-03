@@ -225,3 +225,40 @@ main.main>.section:not(.hero)::after{background:linear-gradient(90deg,rgba(3,6,1
  #hero.hero--three-column .hero__cta .btn{min-height:36px!important;padding:8px 10px!important}
  #hero.hero--three-column .hero-watermarks{display:none!important}
 }
+
+
+/* FIX: remove vertical centering that created the huge blank band below navigation.
+   Start the hero grid directly beneath the fixed nav; preserve natural page scrolling. */
+#hero.hero--three-column .hero__inner.hero-layout{
+  min-height:100svh!important;
+  height:auto!important;
+  grid-template-rows:auto!important;
+  align-content:start!important;
+  align-items:center!important;
+  padding-top:clamp(132px,15vh,182px)!important;
+  padding-bottom:56px!important;
+  margin-top:0!important;
+}
+@media(min-width:1051px){
+ #hero.hero--three-column .hero__inner.hero-layout{
+  grid-template-columns:minmax(0,1fr) minmax(280px,360px) minmax(0,1fr)!important;
+ }
+}
+@media(max-width:1050px) and (min-width:701px){
+ #hero.hero--three-column .hero__inner.hero-layout{
+  grid-template-rows:auto!important;
+  align-content:start!important;
+  padding-top:clamp(126px,16vh,164px)!important;
+  padding-bottom:48px!important;
+ }
+}
+@media(max-width:700px){
+ #hero.hero--three-column .hero__inner.hero-layout{
+  min-height:100svh!important;
+  height:auto!important;
+  justify-content:flex-start!important;
+  align-content:start!important;
+  padding-top:clamp(108px,14vh,138px)!important;
+  padding-bottom:36px!important;
+ }
+}
