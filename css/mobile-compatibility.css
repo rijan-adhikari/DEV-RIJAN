@@ -380,3 +380,79 @@ html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!importan
   #hero.hero--three-column .hero__avatar-frame{opacity:1!important}
   .nav__portrait{opacity:1!important}
 }
+
+
+/* HERO V2 — explicit three-column composition with a centered portrait. */
+#hero.hero--three-column{display:flex!important;align-items:center!important;min-height:100svh!important;height:auto!important;padding:118px 0 54px!important;overflow:hidden!important}
+#hero.hero--three-column>.hero__inner.hero-layout{
+  display:grid!important;grid-template-columns:minmax(190px,.78fr) minmax(260px,1fr) minmax(260px,1fr)!important;
+  grid-template-rows:minmax(440px,1fr) auto!important;align-items:center!important;
+  gap:34px clamp(24px,3.2vw,52px)!important;width:min(1320px,calc(100% - 72px))!important;
+  max-width:1320px!important;min-height:0!important;margin:0 auto!important;padding:24px 0 0!important
+}
+#hero .hero-contact-column{grid-column:1!important;grid-row:1!important;position:relative!important;z-index:4!important;display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:13px!important;width:100%!important;max-width:270px!important;min-width:0!important}
+#hero .hero-side-label,#hero .hero-motivation>span{font:500 9px/1.5 'JetBrains Mono',monospace!important;letter-spacing:.2em!important;color:#ed7187!important}
+#hero .hero-contact-column h2{margin:0 0 12px!important;font-size:clamp(1.8rem,2.6vw,2.5rem)!important;line-height:1.05!important;letter-spacing:-.05em!important;color:#fff!important}
+#hero .hero-contact-link{position:relative!important;display:grid!important;grid-template-columns:1fr auto!important;gap:3px 10px!important;padding:12px 12px!important;border:1px solid rgba(255,255,255,.12)!important;border-radius:12px!important;background:rgba(255,255,255,.025)!important;text-decoration:none!important;transition:background .2s ease,border-color .2s ease,transform .2s ease!important}
+#hero .hero-contact-link span{grid-column:1/-1!important;font:500 8px/1.4 'JetBrains Mono',monospace!important;letter-spacing:.16em!important;color:rgba(255,255,255,.46)!important}
+#hero .hero-contact-link strong{font-size:12px!important;font-weight:600!important;color:rgba(255,255,255,.9)!important;overflow-wrap:anywhere!important}
+#hero .hero-contact-link i{grid-column:2!important;grid-row:2!important;align-self:center!important;color:#ed7187!important;font-style:normal!important}
+#hero .hero-contact-link:hover{background:rgba(176,0,32,.1)!important;border-color:rgba(225,60,90,.42)!important;transform:translateY(-2px)!important}
+#hero .hero-contact-location{display:flex!important;align-items:center!important;gap:9px!important;margin-top:7px!important;font:500 9px/1.5 'JetBrains Mono',monospace!important;letter-spacing:.16em!important;color:rgba(255,255,255,.54)!important}
+#hero .hero-contact-location i{width:7px!important;height:7px!important;border-radius:50%!important;background:#e44c68!important;box-shadow:0 0 12px #e44c68!important}
+#hero .hero-portrait-column{grid-column:2!important;grid-row:1!important;justify-self:center!important;align-self:center!important;width:100%!important;max-width:390px!important;display:flex!important;flex-direction:column!important;align-items:center!important;position:relative!important;z-index:3!important;margin:0!important}
+#hero .hero-portrait-column .hero__avatar-frame{width:clamp(260px,28vw,370px)!important;height:clamp(350px,39vw,485px)!important;border-radius:190px 190px 24px 24px!important;overflow:hidden!important;border:1px solid rgba(255,255,255,.24)!important;box-shadow:0 28px 90px rgba(0,0,0,.56),0 0 55px rgba(176,0,32,.16)!important}
+#hero .hero__avatar{display:block!important;width:100%!important;height:100%!important;object-fit:cover!important;object-position:50% 18%!important}
+#hero .hero-portrait-halo{width:min(36vw,440px)!important;aspect-ratio:1!important;opacity:.85!important}
+#hero .hero-copy{grid-column:3!important;grid-row:1!important;position:relative!important;z-index:4!important;display:flex!important;flex-direction:column!important;align-items:flex-start!important;justify-content:center!important;width:100%!important;max-width:480px!important;min-width:0!important;margin:0!important;padding:0!important;text-align:left!important}
+#hero .hero__kicker{margin:0 0 17px!important;font:500 9px/1.5 'JetBrains Mono',monospace!important;letter-spacing:.16em!important;color:#ed7187!important}
+#hero .hero__title{font-size:clamp(2.8rem,4.4vw,5rem)!important;line-height:.98!important;letter-spacing:-.065em!important;margin:0!important;overflow-wrap:anywhere!important}
+#hero .hero__role{margin:16px 0 10px!important;font-size:clamp(1rem,1.35vw,1.2rem)!important;line-height:1.45!important;color:#f2e9ec!important}
+#hero .hero__statement{font-size:14px!important;line-height:1.75!important;color:rgba(245,241,243,.72)!important;margin:0!important;max-width:450px!important}
+#hero .hero-motivation{margin:24px 0 0!important;padding:15px 17px!important;border-left:2px solid #c92c4b!important;background:linear-gradient(100deg,rgba(176,0,32,.13),rgba(255,255,255,.025))!important;border-radius:0 12px 12px 0!important}
+#hero .hero-motivation p{margin:7px 0 9px!important;color:#fff!important;font-size:clamp(14px,1.25vw,17px)!important;line-height:1.55!important;font-weight:600!important}
+#hero .hero-motivation small{font:500 8px/1.5 'JetBrains Mono',monospace!important;letter-spacing:.1em!important;color:rgba(255,255,255,.46)!important}
+#hero .hero-quicklinks{grid-column:1/-1!important;grid-row:2!important;display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:12px!important;width:100%!important;margin:0!important;padding:0!important}
+#hero .hero-quicklinks a{display:grid!important;grid-template-columns:auto 1fr auto!important;align-items:center!important;gap:12px!important;min-width:0!important;padding:16px 18px!important;border:1px solid rgba(255,255,255,.13)!important;border-radius:13px!important;background:rgba(255,255,255,.035)!important;text-decoration:none!important;transition:transform .22s ease,border-color .22s ease,background .22s ease!important}
+#hero .hero-quicklinks a span{font:500 9px 'JetBrains Mono',monospace!important;color:#ed7187!important}
+#hero .hero-quicklinks a strong{font-size:12px!important;color:#f6f2f3!important;font-weight:600!important}
+#hero .hero-quicklinks a i{font-style:normal!important;color:#ed7187!important}
+#hero .hero-quicklinks a:hover{transform:translateY(-3px)!important;border-color:rgba(225,60,90,.48)!important;background:rgba(176,0,32,.09)!important}
+#hero .hero-watermarks{display:none!important}
+#hero .hero__scroll-cue{bottom:18px!important;right:30px!important;left:auto!important}
+@media(min-width:768px) and (max-width:1100px){
+ #hero.hero--three-column>.hero__inner.hero-layout{grid-template-columns:minmax(155px,.72fr) minmax(220px,.95fr) minmax(220px,1fr)!important;gap:24px!important;width:calc(100% - 48px)!important;grid-template-rows:minmax(390px,1fr) auto!important}
+ #hero .hero-portrait-column .hero__avatar-frame{width:clamp(220px,27vw,290px)!important;height:clamp(320px,40vw,390px)!important}
+ #hero .hero__title{font-size:clamp(2.4rem,4.4vw,3.6rem)!important}
+ #hero .hero-contact-link{padding:10px!important}
+ #hero .hero-quicklinks a{padding:13px!important}
+}
+@media(max-width:767px){
+ #hero.hero--three-column{padding:96px 0 42px!important;min-height:0!important}
+ #hero.hero--three-column>.hero__inner.hero-layout{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:22px!important;width:calc(100% - 36px)!important;min-height:0!important;padding:0!important}
+ #hero .hero-copy{order:1!important;width:100%!important;max-width:none!important}
+ #hero .hero__kicker{font-size:8px!important;margin-bottom:11px!important}
+ #hero .hero__title{font-size:clamp(2.6rem,11vw,4rem)!important;line-height:.98!important}
+ #hero .hero__role{font-size:1rem!important;margin:12px 0 8px!important}
+ #hero .hero__statement{font-size:14px!important;line-height:1.7!important}
+ #hero .hero-motivation{margin-top:17px!important;padding:12px 14px!important}
+ #hero .hero-portrait-column{order:2!important;align-self:center!important;width:100%!important;max-width:340px!important}
+ #hero .hero-portrait-column .hero__avatar-frame{width:min(76vw,310px)!important;height:min(100vw,390px)!important;border-radius:170px 170px 22px 22px!important}
+ #hero .hero-portrait-halo{width:min(88vw,340px)!important}
+ #hero .hero-contact-column{order:3!important;width:100%!important;max-width:none!important;display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important}
+ #hero .hero-side-label,#hero .hero-contact-column h2{grid-column:1/-1!important}
+ #hero .hero-contact-column h2{font-size:1.8rem!important;margin:0 0 3px!important}
+ #hero .hero-contact-link{padding:11px!important}
+ #hero .hero-contact-link strong{font-size:11px!important}
+ #hero .hero-contact-location{grid-column:1/-1!important}
+ #hero .hero-quicklinks{order:4!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important}
+ #hero .hero-quicklinks a{padding:13px 11px!important;gap:8px!important}
+ #hero .hero-quicklinks a strong{font-size:11px!important}
+ #hero .hero__scroll-cue{display:none!important}
+}
+@media(max-width:380px){
+ #hero.hero--three-column>.hero__inner.hero-layout{width:calc(100% - 28px)!important}
+ #hero .hero-contact-column{grid-template-columns:minmax(0,1fr)!important}
+ #hero .hero-quicklinks{grid-template-columns:minmax(0,1fr)!important}
+}
+@media(prefers-reduced-motion:reduce){#hero .hero-contact-link,#hero .hero-quicklinks a{transition:none!important}}
