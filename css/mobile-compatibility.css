@@ -456,3 +456,126 @@ html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!importan
  #hero .hero-quicklinks{grid-template-columns:minmax(0,1fr)!important}
 }
 @media(prefers-reduced-motion:reduce){#hero .hero-contact-link,#hero .hero-quicklinks a{transition:none!important}}
+
+
+/* HERO V3 — hard separation between text and portrait; true circular portrait. */
+#hero.hero--three-column,
+#hero.hero--three-column *{box-sizing:border-box}
+#hero.hero--three-column{height:auto!important;min-height:100svh!important;overflow:visible!important}
+#hero.hero--three-column>.hero__inner.hero-layout{
+  position:relative!important;
+  isolation:isolate!important;
+  align-items:center!important;
+  grid-template-columns:minmax(180px,.78fr) minmax(280px,1fr) minmax(250px,1fr)!important;
+  grid-template-rows:minmax(360px,auto) auto!important;
+  column-gap:clamp(20px,3vw,46px)!important;
+  row-gap:30px!important;
+}
+#hero .hero-contact-column,
+#hero .hero-copy,
+#hero .hero-portrait-column{
+  position:relative!important;
+  inset:auto!important;
+  float:none!important;
+  transform:none!important;
+  align-self:center!important;
+  min-width:0!important;
+  width:100%!important;
+  height:auto!important;
+  margin:0!important;
+}
+#hero .hero-contact-column{grid-column:1!important;grid-row:1!important;z-index:3!important}
+#hero .hero-portrait-column{
+  grid-column:2!important;grid-row:1!important;z-index:2!important;
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  width:100%!important;max-width:none!important;overflow:visible!important;
+}
+#hero .hero-portrait-column .hero__avatar-frame{
+  display:block!important;position:relative!important;flex:none!important;
+  width:clamp(270px,27vw,360px)!important;
+  height:clamp(270px,27vw,360px)!important;
+  min-width:0!important;min-height:0!important;max-width:none!important;max-height:none!important;
+  aspect-ratio:1/1!important;border-radius:50%!important;overflow:hidden!important;
+  clip-path:circle(50% at 50% 50%)!important;
+  margin:0!important;transform:none!important;
+}
+#hero .hero-portrait-column .hero__avatar{
+  display:block!important;width:100%!important;height:100%!important;
+  min-width:100%!important;min-height:100%!important;max-width:none!important;
+  object-fit:cover!important;object-position:50% 22%!important;
+  border-radius:50%!important;transform:none!important;
+}
+#hero .hero-portrait-halo{
+  position:absolute!important;z-index:-1!important;left:50%!important;top:50%!important;
+  width:calc(clamp(270px,27vw,360px) + 48px)!important;height:auto!important;
+  aspect-ratio:1/1!important;transform:translate(-50%,-50%)!important;
+  border-radius:50%!important;pointer-events:none!important;
+}
+#hero .hero-portrait-caption{position:relative!important;margin:16px 0 0!important}
+#hero .hero-copy{
+  grid-column:3!important;grid-row:1!important;z-index:3!important;
+  display:flex!important;flex-direction:column!important;justify-content:center!important;
+  align-items:flex-start!important;max-width:none!important;overflow-wrap:anywhere!important;
+  text-align:left!important;
+}
+#hero .hero-copy>*{position:relative!important;max-width:100%!important}
+#hero .hero__title,#hero .hero__role,#hero .hero__statement,#hero .hero-motivation{
+  transform:none!important;float:none!important;clear:both!important;
+}
+#hero .hero-motivation{position:relative!important;margin-top:22px!important}
+#hero .hero-quicklinks{grid-column:1/-1!important;grid-row:2!important;position:relative!important;z-index:4!important}
+#hero .hero-cyber-stage{z-index:0!important;pointer-events:none!important}
+#hero .hero-watermarks{display:none!important}
+
+/* Phones: independent stacked blocks; never position text over the portrait. */
+@media(max-width:767px){
+  #hero.hero--three-column{min-height:0!important;height:auto!important;padding:104px 0 44px!important;overflow:hidden!important}
+  #hero.hero--three-column>.hero__inner.hero-layout{
+    display:flex!important;flex-direction:column!important;align-items:stretch!important;
+    justify-content:flex-start!important;gap:24px!important;
+    width:calc(100% - 36px)!important;max-width:520px!important;
+    min-height:0!important;height:auto!important;margin:0 auto!important;padding:0!important;
+  }
+  #hero .hero-contact-column{order:1!important;display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important}
+  #hero .hero-side-label,#hero .hero-contact-column h2,#hero .hero-contact-location{grid-column:1/-1!important}
+  #hero .hero-contact-column h2{font-size:1.65rem!important;margin:0 0 3px!important}
+  #hero .hero-contact-link{min-width:0!important;padding:11px!important}
+  #hero .hero-contact-link strong{font-size:11px!important}
+  #hero .hero-portrait-column{
+    order:2!important;display:flex!important;flex-direction:column!important;
+    align-self:center!important;justify-self:center!important;width:100%!important;
+    max-width:none!important;margin:10px auto 8px!important;padding:0!important;
+  }
+  #hero .hero-portrait-column .hero__avatar-frame{
+    width:clamp(230px,72vw,310px)!important;
+    height:clamp(230px,72vw,310px)!important;
+    aspect-ratio:1/1!important;border-radius:50%!important;
+    clip-path:circle(50% at 50% 50%)!important;
+  }
+  #hero .hero-portrait-halo{width:calc(clamp(230px,72vw,310px) + 34px)!important}
+  #hero .hero-portrait-caption{margin-top:13px!important}
+  #hero .hero-copy{
+    order:3!important;display:flex!important;position:relative!important;
+    width:100%!important;max-width:none!important;margin:0!important;padding:0!important;
+    align-items:flex-start!important;text-align:left!important;
+  }
+  #hero .hero__kicker{margin:0 0 12px!important}
+  #hero .hero__title{font-size:clamp(2.6rem,10.5vw,3.8rem)!important;line-height:1!important}
+  #hero .hero__role{margin:12px 0 9px!important;font-size:1rem!important}
+  #hero .hero__statement{font-size:14px!important;line-height:1.75!important}
+  #hero .hero-motivation{margin:18px 0 0!important;width:100%!important}
+  #hero .hero-quicklinks{
+    order:4!important;display:grid!important;position:relative!important;
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important;
+    width:100%!important;margin:0!important;
+  }
+  #hero .hero-quicklinks a{min-width:0!important;padding:13px 11px!important}
+}
+@media(max-width:380px){
+  #hero.hero--three-column>.hero__inner.hero-layout{width:calc(100% - 28px)!important}
+  #hero .hero-contact-column{grid-template-columns:minmax(0,1fr)!important}
+  #hero .hero-quicklinks{grid-template-columns:minmax(0,1fr)!important}
+}
+@media(prefers-reduced-motion:reduce){
+  #hero .hero-portrait-column .hero__avatar-frame{scroll-behavior:auto!important}
+}
