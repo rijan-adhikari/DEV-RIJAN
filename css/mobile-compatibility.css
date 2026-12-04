@@ -579,3 +579,169 @@ html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!importan
 @media(prefers-reduced-motion:reduce){
   #hero .hero-portrait-column .hero__avatar-frame{scroll-behavior:auto!important}
 }
+
+
+/* HERO V4 — final cascade override for the legacy cyber-world hero selectors.
+   The earlier cyber-world sheet used more-specific selectors, so V3 did not
+   control the child positions. These selectors intentionally match that
+   specificity and are loaded after cyber-world.css. */
+
+/* Desktop: contact rail | centered circular portrait | introduction + quote. */
+#hero.hero--three-column .hero-layout{
+  display:grid!important;
+  grid-template-columns:minmax(190px,.76fr) minmax(270px,1fr) minmax(270px,1fr)!important;
+  grid-template-rows:minmax(320px,auto) auto!important;
+  align-items:center!important;
+  justify-items:stretch!important;
+  column-gap:clamp(22px,3vw,44px)!important;
+  row-gap:28px!important;
+  width:min(1320px,calc(100% - 72px))!important;
+  min-height:0!important;
+  height:auto!important;
+  padding:118px 0 70px!important;
+  text-align:left!important;
+}
+#hero.hero--three-column .hero-layout>.hero-contact-column{
+  position:relative!important;inset:auto!important;float:none!important;
+  grid-column:1!important;grid-row:1!important;order:0!important;
+  display:flex!important;flex-direction:column!important;align-items:stretch!important;
+  width:100%!important;max-width:280px!important;height:auto!important;
+  margin:0!important;transform:none!important;z-index:4!important;
+}
+#hero.hero--three-column .hero-layout>.hero-portrait-column{
+  position:relative!important;inset:auto!important;float:none!important;
+  grid-column:2!important;grid-row:1!important;order:0!important;
+  display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;
+  justify-self:center!important;align-self:center!important;
+  width:100%!important;max-width:none!important;height:auto!important;
+  margin:0!important;transform:none!important;z-index:3!important;
+}
+#hero.hero--three-column .hero-portrait-column .hero__avatar-frame{
+  position:relative!important;inset:auto!important;display:block!important;flex:none!important;
+  width:clamp(260px,27vw,360px)!important;height:clamp(260px,27vw,360px)!important;
+  min-width:0!important;min-height:0!important;max-width:none!important;max-height:none!important;
+  aspect-ratio:1/1!important;border-radius:50%!important;clip-path:circle(50% at 50% 50%)!important;
+  overflow:hidden!important;margin:0!important;transform:none!important;
+}
+#hero.hero--three-column .hero-portrait-column .hero__avatar{
+  position:static!important;display:block!important;inset:auto!important;
+  width:100%!important;height:100%!important;min-width:100%!important;min-height:100%!important;
+  max-width:none!important;max-height:none!important;object-fit:cover!important;
+  object-position:50% 22%!important;border-radius:50%!important;clip-path:circle(50% at 50% 50%)!important;
+  transform:none!important;
+}
+#hero.hero--three-column .hero-portrait-halo{
+  position:absolute!important;left:50%!important;top:50%!important;
+  width:calc(clamp(260px,27vw,360px) + 42px)!important;height:auto!important;
+  aspect-ratio:1/1!important;border-radius:50%!important;
+  transform:translate(-50%,-50%)!important;pointer-events:none!important;
+}
+#hero.hero--three-column .hero-layout>.hero-copy{
+  position:relative!important;inset:auto!important;float:none!important;
+  grid-column:3!important;grid-row:1!important;order:0!important;
+  display:flex!important;flex-direction:column!important;align-items:flex-start!important;justify-content:center!important;
+  width:100%!important;max-width:none!important;height:auto!important;min-width:0!important;
+  margin:0!important;padding:0!important;transform:none!important;text-align:left!important;z-index:4!important;
+}
+#hero.hero--three-column .hero-copy .hero__title,
+#hero.hero--three-column .hero-copy .hero__role,
+#hero.hero--three-column .hero-copy .hero__statement,
+#hero.hero--three-column .hero-copy .hero-motivation{
+  position:relative!important;inset:auto!important;float:none!important;transform:none!important;
+  width:100%!important;max-width:100%!important;clear:both!important;
+}
+#hero.hero--three-column .hero-copy .hero-motivation{margin:20px 0 0!important}
+#hero.hero--three-column .hero-layout>.hero-quicklinks{
+  position:relative!important;inset:auto!important;grid-column:1/-1!important;grid-row:2!important;
+  order:0!important;display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;
+  width:100%!important;height:auto!important;margin:0!important;transform:none!important;z-index:5!important;
+}
+#hero.hero--three-column .hero-layout>.hero-watermarks{display:none!important}
+
+/* Mobile: contact cards, circle portrait, copy, then quick-access links.
+   Every item participates in normal document flow; nothing can sit on the photo. */
+@media(max-width:767px){
+  #hero.hero--three-column{
+    display:block!important;min-height:0!important;height:auto!important;
+    padding:96px 0 42px!important;overflow:hidden!important;
+  }
+  #hero.hero--three-column .hero-layout{
+    position:relative!important;display:flex!important;flex-direction:column!important;
+    align-items:stretch!important;justify-content:flex-start!important;
+    gap:23px!important;width:calc(100% - 36px)!important;max-width:520px!important;
+    min-height:0!important;height:auto!important;margin:0 auto!important;
+    padding:0!important;overflow:visible!important;
+  }
+  #hero.hero--three-column .hero-layout>.hero-contact-column{
+    position:relative!important;inset:auto!important;order:1!important;
+    display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
+    align-self:stretch!important;justify-self:stretch!important;
+    gap:9px!important;width:100%!important;max-width:none!important;height:auto!important;
+    margin:0!important;padding:0!important;transform:none!important;
+  }
+  #hero.hero--three-column .hero-contact-column .hero-side-label,
+  #hero.hero--three-column .hero-contact-column h2,
+  #hero.hero--three-column .hero-contact-column .hero-contact-location{grid-column:1/-1!important}
+  #hero.hero--three-column .hero-layout>.hero-portrait-column{
+    position:relative!important;inset:auto!important;order:2!important;
+    display:flex!important;flex-direction:column!important;
+    align-self:center!important;justify-self:center!important;
+    width:100%!important;max-width:100%!important;height:auto!important;
+    margin:4px auto!important;padding:0!important;transform:none!important;
+    overflow:visible!important;
+  }
+  #hero.hero--three-column .hero-portrait-column .hero__avatar-frame{
+    position:relative!important;inset:auto!important;display:block!important;flex:none!important;
+    width:clamp(230px,68vw,300px)!important;height:clamp(230px,68vw,300px)!important;
+    min-width:0!important;min-height:0!important;max-width:none!important;max-height:none!important;
+    aspect-ratio:1/1!important;border-radius:50%!important;clip-path:circle(50% at 50% 50%)!important;
+    overflow:hidden!important;margin:0 auto!important;transform:none!important;
+  }
+  #hero.hero--three-column .hero-portrait-column .hero__avatar{
+    position:static!important;inset:auto!important;display:block!important;
+    width:100%!important;height:100%!important;min-width:100%!important;min-height:100%!important;
+    max-width:none!important;max-height:none!important;object-fit:cover!important;
+    object-position:50% 22%!important;border-radius:50%!important;
+    clip-path:circle(50% at 50% 50%)!important;transform:none!important;
+  }
+  #hero.hero--three-column .hero-portrait-halo{
+    position:absolute!important;left:50%!important;top:50%!important;
+    width:calc(clamp(230px,68vw,300px) + 36px)!important;height:auto!important;
+    aspect-ratio:1/1!important;border-radius:50%!important;
+    transform:translate(-50%,-50%)!important;
+  }
+  #hero.hero--three-column .hero-layout>.hero-copy{
+    position:relative!important;inset:auto!important;order:3!important;
+    display:flex!important;flex-direction:column!important;align-items:flex-start!important;
+    justify-content:flex-start!important;align-self:stretch!important;
+    width:100%!important;max-width:none!important;height:auto!important;min-width:0!important;
+    margin:0!important;padding:0!important;transform:none!important;text-align:left!important;
+  }
+  #hero.hero--three-column .hero-copy .hero__kicker,
+  #hero.hero--three-column .hero-copy .hero__title,
+  #hero.hero--three-column .hero-copy .hero__role,
+  #hero.hero--three-column .hero-copy .hero__statement,
+  #hero.hero--three-column .hero-copy .hero-motivation{
+    position:relative!important;inset:auto!important;float:none!important;
+    display:block!important;width:100%!important;max-width:100%!important;
+    height:auto!important;transform:none!important;clear:both!important;
+  }
+  #hero.hero--three-column .hero-copy .hero__title{font-size:clamp(2.5rem,10.5vw,3.8rem)!important;line-height:1!important}
+  #hero.hero--three-column .hero-copy .hero-motivation{margin:17px 0 0!important}
+  #hero.hero--three-column .hero-layout>.hero-quicklinks{
+    position:relative!important;inset:auto!important;order:4!important;
+    display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
+    align-self:stretch!important;width:100%!important;height:auto!important;
+    margin:0!important;padding:0!important;transform:none!important;
+  }
+  #hero.hero--three-column .hero-layout>.hero-watermarks,
+  #hero.hero--three-column .hero__scroll-cue{display:none!important}
+}
+@media(max-width:380px){
+  #hero.hero--three-column .hero-layout{width:calc(100% - 28px)!important}
+  #hero.hero--three-column .hero-layout>.hero-contact-column,
+  #hero.hero--three-column .hero-layout>.hero-quicklinks{grid-template-columns:minmax(0,1fr)!important}
+}
+@media(prefers-reduced-motion:reduce){
+  #hero.hero--three-column .hero-portrait-column .hero__avatar-frame{transition:none!important}
+}
