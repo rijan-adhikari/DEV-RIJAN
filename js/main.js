@@ -185,7 +185,36 @@
     ['WhatsApp', data.social.whatsapp ? `https://wa.me/${data.social.whatsapp}` : '']
   ].filter(([, url]) => Boolean(url));
   html('footer-social', footerSocialLinks.map(([name, url]) => `<a class="footer-social-link" href="${url}" target="_blank" rel="noopener noreferrer" aria-label="${name}" title="${name}"><span class="social-link__icon">${socialIcon(name)}</span><span>${name}</span></a>`).join(''));
-  const navToggle = document.getElementById('nav-toggle'); const navLinks = document.getElementById('nav-links');
-  navToggle?.addEventListener('click', () => { const open = navLinks?.classList.toggle('is-open'); navToggle.setAttribute('aria-expanded', String(Boolean(open))); });
-  navLinks?.addEventListener('click', event => { if (event.target.closest('a')) { navLinks.classList.remove('is-open'); navToggle?.setAttribute('aria-expanded', 'false'); } });
+  const navToggle = document.getElementById('nav-toggle');
+  const navLinks = document.getElementById('nav-links');
+  const navHeader = document.getElementById('nav');
+  const setNavOpen = open => {
+    if (!navToggle || !navLinks) return;
+    navLinks.classList.toggle('is-open', open);
+    navToggle.setAttribute('aria-expanded', String(open));
+    navToggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    navToggle.innerHTML = open
+      ? '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>'
+      : '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>';
+  };
+  navToggle?.addEventListener('click', event => {
+    event.preventDefault();
+    event.stopPropagation();
+    setNavOpen(navToggle.getAttribute('aria-expanded') !== 'true');
+  });
+  navLinks?.addEventListener('click', event => {
+    if (event.target.closest('a')) setNavOpen(false);
+  });
+  document.addEventListener('click', event => {
+    if (navLinks?.classList.contains('is-open') && !navHeader?.contains(event.target)) setNavOpen(false);
+  });
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && navLinks?.classList.contains('is-open')) {
+      setNavOpen(false);
+      navToggle?.focus();
+    }
+  });
+  window.addEventListener('resize', () => {
+    if (window.innerWidth > 1100) setNavOpen(false);
+  }, { passive: true });
 })();
